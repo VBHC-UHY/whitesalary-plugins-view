@@ -1,1237 +1,1386 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>白的插件市场 - 在线浏览</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
-    <style>
-        * { font-family: 'Noto Sans SC', sans-serif; }
-        
-        html, body {
-            height: 100%;
-            overflow: hidden;
-        }
-        
-        body {
-            background: linear-gradient(180deg, #fdf4ff 0%, #faf5ff 30%, #f5f3ff 60%, #ede9fe 100%);
-        }
-        
-        .hero-gradient {
-            background: linear-gradient(135deg, #a855f7 0%, #ec4899 50%, #f472b6 100%);
-        }
-        
-        .main-container {
-            height: calc(100vh - 70px);
-            display: flex;
-        }
-        
-        .sidebar {
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 4px 20px rgba(168, 85, 247, 0.08);
-            overflow-y: auto;
-            height: 100%;
-        }
-        .sidebar::-webkit-scrollbar { width: 4px; }
-        .sidebar::-webkit-scrollbar-thumb { background: #e9d5ff; border-radius: 4px; }
-        
-        .content-area {
-            overflow-y: auto;
-            height: 100%;
-            padding-right: 8px;
-        }
-        .content-area::-webkit-scrollbar { width: 6px; }
-        .content-area::-webkit-scrollbar-thumb { background: #d8b4fe; border-radius: 6px; }
-        
-        .cat-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 4px;
-        }
-        
-        .cat-group-title {
-            grid-column: span 2;
-            font-size: 11px;
-            font-weight: 600;
-            color: #9333ea;
-            padding: 10px 8px 4px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            background: #faf5ff;
-            border-radius: 8px;
-            margin-top: 6px;
-        }
-        .cat-group-title:first-child { margin-top: 0; }
-        
-        .cat-item {
-            padding: 8px 10px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 13px;
-            color: #6b7280;
-            transition: all 0.2s ease;
-            border-radius: 8px;
-            white-space: nowrap;
-        }
-        .cat-item:hover { background: #faf5ff; color: #7c3aed; }
-        .cat-item.active {
-            background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
-            color: white;
-        }
-        .cat-item.full-width { grid-column: span 2; }
-        
-        .search-input {
-            width: 100%;
-            padding: 14px 20px 14px 52px;
-            border-radius: 16px;
-            border: 2px solid #e9d5ff;
-            background: white;
-            font-size: 15px;
-            transition: all 0.3s ease;
-        }
-        .search-input:focus {
-            outline: none;
-            border-color: #a855f7;
-            box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.1);
-        }
-        .search-input::placeholder { color: #c4b5fd; }
-        
-        .plugin-card {
-            background: white;
-            border-radius: 16px;
-            padding: 16px;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            border: 1px solid rgba(168, 85, 247, 0.1);
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-            position: relative;
-        }
-        .plugin-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 15px 30px rgba(168, 85, 247, 0.15);
-        }
-        
-        .featured-card {
-            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
-            border: 2px solid #fbbf24;
-        }
-        
-        .stat-card {
-            background: rgba(255, 255, 255, 0.25);
-            backdrop-filter: blur(10px);
-            border-radius: 12px;
-            padding: 12px 20px;
-        }
-        
-        .btn-primary {
-            background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
-            transition: all 0.3s ease;
-        }
-        .btn-primary:hover {
-            transform: scale(1.02);
-            box-shadow: 0 8px 25px rgba(168, 85, 247, 0.4);
-        }
-        
-        .tag-btn {
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-size: 13px;
-            font-weight: 500;
-            transition: all 0.2s ease;
-            cursor: pointer;
-            border: none;
-        }
-        .tag-btn:hover { transform: scale(1.05); }
-        .tag-btn.active { box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
-        
-        .new-badge {
-            position: absolute;
-            top: -6px;
-            right: -6px;
-            background: #ef4444;
-            color: white;
-            font-size: 10px;
-            padding: 2px 6px;
-            border-radius: 10px;
-            animation: pulse 2s infinite;
-        }
-        
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.6; }
-        }
-        
-        .screenshot-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-        }
-        .screenshot-item {
-            aspect-ratio: 16/10;
-            border-radius: 8px;
-            overflow: hidden;
-            cursor: pointer;
-            border: 1px solid #e5e7eb;
-            transition: all 0.2s;
-        }
-        .screenshot-item:hover {
-            border-color: #a855f7;
-            transform: scale(1.02);
-        }
-        .screenshot-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>白 · 插件市场 — 在线浏览</title>
+  <meta name="description" content="White Salary（白）官方社区插件市场：在线浏览插件、查看权限说明与源码，并在本地控制面板一键安装。">
+  <style>
+    :root {
+      --bg: #f6f8fc;
+      --bg-subtle: #eef2f8;
+      --surface: #ffffff;
+      --surface-elevated: rgba(255, 255, 255, 0.86);
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --accent-soft: #eef2ff;
+      --accent-border: #c7d2fe;
+      --cyan: #0891b2;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --green-border: #a7f3d0;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.07);
+      --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.14);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Cascadia Code", monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --bg-subtle: #111827;
+      --surface: #131c31;
+      --surface-elevated: rgba(19, 28, 49, 0.86);
+      --border: #23304c;
+      --border-strong: #33456b;
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #818cf8;
+      --accent-hover: #a5b4fc;
+      --accent-soft: rgba(99, 102, 241, 0.16);
+      --accent-border: rgba(129, 140, 248, 0.35);
+      --cyan: #22d3ee;
+      --green: #34d399;
+      --green-soft: rgba(16, 185, 129, 0.14);
+      --green-border: rgba(52, 211, 153, 0.3);
+      --amber: #fbbf24;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --amber-border: rgba(251, 191, 36, 0.3);
+      --red: #f87171;
+      --red-soft: rgba(239, 68, 68, 0.14);
+      --code-bg: #070c17;
+      --code-text: #e2e8f0;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background:
+        radial-gradient(900px 420px at 12% -6%, rgba(79, 70, 229, 0.10), transparent 60%),
+        radial-gradient(760px 380px at 90% 0%, rgba(8, 145, 178, 0.09), transparent 58%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font-family: inherit; }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface-elevated);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #4f46e5, #0891b2);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28);
+    }
+    .brand-tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav-link {
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .nav-link:hover {
+      background: var(--bg-subtle);
+      color: var(--text);
+    }
+    .nav-link.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+    }
+    .icon-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 28px 24px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: linear-gradient(90deg, #4f46e5, #0891b2, #38bdf8);
+    }
+    .hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .hero-title {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    .hero-desc {
+      color: var(--text-secondary);
+      font-size: 14px;
+      max-width: 620px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.24);
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    /* Search + Stats Row */
+    .hero-bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .search-wrap {
+      position: relative;
+      flex: 1 1 320px;
+    }
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 14px;
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      padding: 11px 44px 11px 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+      background: var(--surface);
+    }
+    .search-kbd {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 11px;
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 6px;
+      padding: 1px 6px;
+    }
+    .stats-strip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .stat-pill strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    /* Filter Toolbar */
+    .filter-section {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .cat-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .pill:hover {
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+    .pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .pill-count {
+      font-size: 11px;
+      opacity: 0.78;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.18);
+    }
+    .pill.active .pill-count {
+      background: rgba(255, 255, 255, 0.22);
+      opacity: 1;
+    }
+    .sub-filters {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .sub-filters-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .select-control {
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .select-control:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .result-meta {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Plugin Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 980px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .grid { grid-template-columns: 1fr; }
+      .hero { padding: 20px 18px; }
+      .hero-title { font-size: 22px; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-border);
+      box-shadow: var(--shadow-md);
+    }
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .card-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .card-emoji {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      border-radius: 11px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+    .card-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .card-id {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .version-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .card-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 42px;
+    }
+    .badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .badge-cat {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+    .badge-role {
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border-color: var(--border);
+    }
+    .badge-safe {
+      background: var(--green-soft);
+      color: var(--green);
+      border-color: var(--green-border);
+    }
+    .badge-perm {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: var(--amber-border);
+    }
+    .triggers-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .trigger-chip {
+      font-size: 11px;
+      font-family: var(--font-mono);
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--bg);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+    .card-foot {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .card-meta-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .card-author {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 110px;
+    }
+
+    /* Empty & Loading */
+    .state-box {
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 56px 24px;
+      text-align: center;
+      color: var(--text-secondary);
+    }
+    .state-icon {
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+    .skeleton-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 980px) { .skeleton-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 640px) { .skeleton-grid { grid-template-columns: 1fr; } }
+    .skeleton-card {
+      height: 210px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(90deg, var(--surface) 25%, var(--bg-subtle) 50%, var(--surface) 75%);
+      background-size: 200% 100%;
+      border: 1px solid var(--border);
+      animation: shimmer 1.4s infinite linear;
+    }
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.56);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 820px;
+      max-height: 90vh;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-header {
+      padding: 20px 24px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .modal-tabs {
+      display: flex;
+      gap: 6px;
+      padding: 10px 24px;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-tab {
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .modal-tab.active {
+      background: var(--surface);
+      color: var(--accent);
+      border-color: var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .modal-body {
+      padding: 20px 24px 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .callout {
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 1.55;
+      border: 1px solid var(--border);
+    }
+    .callout-safe {
+      background: var(--green-soft);
+      border-color: var(--green-border);
+      color: var(--green);
+    }
+    .callout-warn {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: var(--amber);
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 600px) { .info-grid { grid-template-columns: 1fr; } }
+    .info-box {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+    .info-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+    .info-val {
+      font-size: 13px;
+      color: var(--text);
+      word-break: break-word;
+    }
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .code-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .code-view {
+      background: var(--code-bg);
+      color: var(--code-text);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.55;
+      overflow-x: auto;
+      max-height: 440px;
+      white-space: pre;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .install-steps {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    .install-steps ol {
+      margin-left: 18px;
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .modal-footer {
+      padding: 14px 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--bg-subtle);
+    }
+
+    /* Footer */
+    .footer {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .footer-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .footer-links a:hover { color: var(--accent); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 80;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: var(--text);
+      color: var(--bg);
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
 </head>
 <body>
-    <!-- 顶部 -->
-    <div class="hero-gradient text-white">
-        <div class="px-6 py-4">
-            <div class="flex items-center justify-between">
-                <div class="flex items-center gap-4">
-                    <div class="text-4xl">🏪</div>
-                    <div>
-                        <h1 class="text-2xl font-black">白的插件市场</h1>
-                        <p class="text-white/80 text-sm">在线浏览版</p>
-                    </div>
-                </div>
-                
-                <div class="flex items-center gap-3">
-                    <div class="stat-card flex items-center gap-2">
-                        <span>📦</span>
-                        <span class="font-bold" id="stat-total">-</span>
-                        <span class="text-sm text-white/70">插件</span>
-                    </div>
-                    <div class="stat-card flex items-center gap-2">
-                        <span>⭐</span>
-                        <span class="font-bold" id="stat-featured">-</span>
-                        <span class="text-sm text-white/70">精选</span>
-                    </div>
-                    <div class="stat-card flex items-center gap-2">
-                        <span>⬇️</span>
-                        <span class="font-bold" id="stat-downloads">-</span>
-                        <span class="text-sm text-white/70">下载</span>
-                    </div>
-                </div>
-                
-                <div class="flex items-center gap-2">
-                    <button onclick="goLocal()" class="px-4 py-2 rounded-lg bg-white/20 hover:bg-white/30 transition-all text-sm font-medium">
-                        🏠 本地市场
-                    </button>
-                    <a href="https://whitesalary-plugins-web.vercel.app" target="_blank" class="px-4 py-2 rounded-lg bg-white/20 hover:bg-white/30 transition-all text-sm font-medium">
-                        📤 提交插件
-                    </a>
-                    <a href="https://whitesalary-plugins-web.vercel.app#dev-platform" target="_blank"
-                       style="display:inline-flex;align-items:center;gap:8px;padding:8px 16px;background:rgba(255,255,255,0.1);border-radius:12px;color:white;text-decoration:none;transition:0.3s;">
-                        👨‍💻 开发者中心
-                    </a>
-                    <a href="https://github.com/VBHC-UHY/whitesalary-plugins" target="_blank" class="px-4 py-2 rounded-lg bg-white/20 hover:bg-white/30 transition-all text-sm font-medium">
-                        📂 GitHub
-                    </a>
-                </div>
-            </div>
-        </div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/" class="brand">
+        <span class="brand-mark">白</span>
+        <span>白 · 插件市场</span>
+        <span class="brand-tag">Schema v2</span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a class="nav-link active" href="https://whitesalary-plugins-view.vercel.app">在线浏览</a>
+        <a class="nav-link" href="https://whitesalary-plugins-web.vercel.app">提交与开发者中心</a>
+        <a class="nav-link" href="https://github.com/VBHC-UHY/whitesalary-plugins" target="_blank" rel="noopener">数据总仓 ↗</a>
+        <a class="nav-link" href="https://github.com/VBHC-UHY/white-salary" target="_blank" rel="noopener">White Salary ↗</a>
+        <button id="theme-toggle" class="icon-btn" type="button" title="切换浅色/深色主题" aria-label="切换主题">🌙</button>
+      </nav>
     </div>
+  </header>
 
-    <!-- 主体 -->
-    <div class="main-container px-6 py-4 gap-6">
-        <!-- 左侧分类 -->
-        <div class="w-72 flex-shrink-0">
-            <div class="sidebar p-4">
-                <div class="font-bold text-gray-800 mb-3 flex items-center gap-2 sticky top-0 bg-white pb-2 z-10">
-                    🏷️ 插件分类 <span class="text-xs text-gray-400 font-normal">(28)</span>
-                </div>
-                
-                <div class="cat-grid">
-                    <div class="cat-item full-width active" data-cat="" onclick="filterCat('')">
-                        <span>📋</span> 全部插件
-                    </div>
-                    
-                    <div class="cat-group-title">🎯 核心功能</div>
-                    <div class="cat-item" data-cat="娱乐游戏" onclick="filterCat('娱乐游戏')"><span>🎮</span>娱乐游戏</div>
-                    <div class="cat-item" data-cat="实用工具" onclick="filterCat('实用工具')"><span>🛠️</span>实用工具</div>
-                    <div class="cat-item" data-cat="社交互动" onclick="filterCat('社交互动')"><span>💬</span>社交互动</div>
-                    <div class="cat-item" data-cat="AI增强" onclick="filterCat('AI增强')"><span>🤖</span>AI增强</div>
-                    
-                    <div class="cat-group-title">📺 媒体内容</div>
-                    <div class="cat-item" data-cat="音乐音频" onclick="filterCat('音乐音频')"><span>🎵</span>音乐音频</div>
-                    <div class="cat-item" data-cat="图片处理" onclick="filterCat('图片处理')"><span>🖼️</span>图片处理</div>
-                    <div class="cat-item" data-cat="视频相关" onclick="filterCat('视频相关')"><span>📹</span>视频相关</div>
-                    <div class="cat-item" data-cat="媒体综合" onclick="filterCat('媒体综合')"><span>📺</span>媒体综合</div>
-                    
-                    <div class="cat-group-title">📰 信息资讯</div>
-                    <div class="cat-item" data-cat="新闻资讯" onclick="filterCat('新闻资讯')"><span>📰</span>新闻资讯</div>
-                    <div class="cat-item" data-cat="天气日历" onclick="filterCat('天气日历')"><span>🌤️</span>天气日历</div>
-                    <div class="cat-item" data-cat="网络搜索" onclick="filterCat('网络搜索')"><span>🔍</span>网络搜索</div>
-                    <div class="cat-item" data-cat="翻译语言" onclick="filterCat('翻译语言')"><span>🌐</span>翻译语言</div>
-                    
-                    <div class="cat-group-title">⚡ 效率提升</div>
-                    <div class="cat-item" data-cat="自动化" onclick="filterCat('自动化')"><span>⚡</span>自动化</div>
-                    <div class="cat-item" data-cat="提醒备忘" onclick="filterCat('提醒备忘')"><span>⏰</span>提醒备忘</div>
-                    <div class="cat-item" data-cat="数据处理" onclick="filterCat('数据处理')"><span>📊</span>数据处理</div>
-                    <div class="cat-item" data-cat="开发工具" onclick="filterCat('开发工具')"><span>💻</span>开发工具</div>
-                    
-                    <div class="cat-group-title">🎲 趣味休闲</div>
-                    <div class="cat-item" data-cat="占卜算命" onclick="filterCat('占卜算命')"><span>🔮</span>占卜算命</div>
-                    <div class="cat-item" data-cat="趣味恶搞" onclick="filterCat('趣味恶搞')"><span>🃏</span>趣味恶搞</div>
-                    <div class="cat-item" data-cat="角色扮演" onclick="filterCat('角色扮演')"><span>🎭</span>角色扮演</div>
-                    <div class="cat-item" data-cat="抽奖随机" onclick="filterCat('抽奖随机')"><span>🎰</span>抽奖随机</div>
-                    
-                    <div class="cat-group-title">🏠 生活服务</div>
-                    <div class="cat-item" data-cat="生活服务" onclick="filterCat('生活服务')"><span>🏠</span>生活服务</div>
-                    <div class="cat-item" data-cat="学习教育" onclick="filterCat('学习教育')"><span>📚</span>学习教育</div>
-                    <div class="cat-item" data-cat="财务金融" onclick="filterCat('财务金融')"><span>💰</span>财务金融</div>
-                    <div class="cat-item" data-cat="健康运动" onclick="filterCat('健康运动')"><span>💪</span>健康运动</div>
-                    
-                    <div class="cat-group-title">👥 群组管理</div>
-                    <div class="cat-item" data-cat="群管理" onclick="filterCat('群管理')"><span>👮</span>群管理</div>
-                    <div class="cat-item" data-cat="数据统计" onclick="filterCat('数据统计')"><span>📈</span>数据统计</div>
-                    <div class="cat-item" data-cat="群互动" onclick="filterCat('群互动')"><span>🎉</span>群互动</div>
-                    
-                    <div class="cat-group-title">🔧 其他</div>
-                    <div class="cat-item" data-cat="系统管理" onclick="filterCat('系统管理')"><span>⚙️</span>系统管理</div>
-                    <div class="cat-item" data-cat="其他" onclick="filterCat('其他')"><span>📦</span>其他</div>
-                </div>
-            </div>
+  <main class="container">
+    <section class="hero">
+      <div class="hero-top">
+        <div>
+          <h1 class="hero-title">探索白的社区插件生态</h1>
+          <p class="hero-desc">所有插件均基于新版 <code>Plugin</code> 基类规范与加载前静态筛查。你可以先在线审阅权限与源码，再在 White Salary 控制面板中一键刷新安装。</p>
         </div>
-        
-        <!-- 右侧内容 -->
-        <div class="flex-1 min-w-0 content-area">
-            <!-- 搜索框 -->
-            <div class="bg-white rounded-2xl p-4 mb-4 shadow-sm">
-                <div class="relative">
-                    <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-                    </svg>
-                    <input type="text" id="searchInput" placeholder="✨ 搜索插件名称、描述、作者..." class="search-input"
-                           onfocus="showSearchHistoryDropdown()" onblur="hideSearchHistory()">
-                    <!-- 搜索历史下拉 -->
-                    <div id="searchHistoryDropdown" class="hidden absolute top-full left-0 right-0 mt-2 bg-white rounded-xl shadow-lg border border-gray-100 z-20 overflow-hidden">
-                        <div class="flex items-center justify-between px-4 py-2 bg-gray-50 border-b">
-                            <span class="text-sm text-gray-500">🕒 搜索历史</span>
-                            <button onclick="clearSearchHistory()" class="text-xs text-red-500 hover:text-red-700">清空</button>
-                        </div>
-                        <div id="searchHistoryList"></div>
-                    </div>
-                </div>
-                
-                <!-- 排序 + 标签筛选 -->
-                <div class="flex items-center gap-3 mt-3 flex-wrap">
-                    <div class="flex items-center gap-2">
-                        <span class="text-xs text-gray-500">📈 排序:</span>
-                        <select id="sortSelect" onchange="sortChange(this.value)" class="px-3 py-1.5 rounded-lg border border-gray-200 text-sm bg-white focus:border-purple-400 focus:ring-1 focus:ring-purple-200">
-                            <option value="default">默认</option>
-                            <option value="downloads_desc">下载量↓</option>
-                            <option value="downloads_asc">下载量↑</option>
-                            <option value="rating_desc">评分↓</option>
-                            <option value="rating_asc">评分↑</option>
-                            <option value="name_asc">名称A-Z</option>
-                            <option value="name_desc">名称Z-A</option>
-                        </select>
-                    </div>
-                    <span class="text-gray-300">|</span>
-                    <span class="text-xs text-gray-400">快速筛选:</span>
-                    <button onclick="filterTag('all')" id="tag-all" class="tag-btn bg-gray-100 text-gray-600 active">全部</button>
-                    <button onclick="filterTag('free')" id="tag-free" class="tag-btn bg-green-50 text-green-600">🆓 免费</button>
-                    <button onclick="filterTag('hot')" id="tag-hot" class="tag-btn bg-red-50 text-red-600">🔥 热门</button>
-                    <button onclick="filterTag('new')" id="tag-new" class="tag-btn bg-blue-50 text-blue-600">✨ 新品</button>
-                    <button onclick="filterTag('featured')" id="tag-featured" class="tag-btn bg-amber-50 text-amber-600">⭐ 精选</button>
-                    <button onclick="filterTag('highrated')" id="tag-highrated" class="tag-btn bg-purple-50 text-purple-600">💎 高评分</button>
-                    <button onclick="filterTag('favorites')" id="tag-favorites" class="tag-btn bg-pink-50 text-pink-600">❤️ 收藏</button>
-                </div>
-            </div>
-
-            <!-- 精选 -->
-            <div id="featuredArea" class="mb-5 hidden">
-                <h2 class="text-lg font-bold text-gray-800 mb-3 flex items-center gap-2">⭐ 精选推荐</h2>
-                <div id="featuredList" class="grid grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4"></div>
-            </div>
-
-            <!-- 所有插件 -->
-            <div>
-                <h2 class="text-lg font-bold text-gray-800 mb-3 flex items-center gap-2">
-                    📦 <span id="catTitle">所有插件</span> 
-                    <span class="text-gray-400 font-normal text-sm" id="countText"></span>
-                </h2>
-                <div id="pluginList" class="grid grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4">
-                    <div class="col-span-full text-center py-12">
-                        <div class="text-4xl mb-3">⏳</div>
-                        <p class="text-gray-500">正在加载插件...</p>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="h-4"></div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://whitesalary-plugins-web.vercel.app">＋ 提交新插件</a>
+          <button id="refresh-btn" class="btn btn-secondary" type="button">↻ 刷新列表</button>
         </div>
-    </div>
+      </div>
 
-    <!-- 插件详情弹窗 -->
-    <div id="modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4 hidden" onclick="if(event.target===this)closeModal()">
-        <div class="bg-white rounded-2xl w-full max-w-2xl max-h-[85vh] overflow-hidden shadow-2xl">
-            <div id="modalHeader" class="p-5 bg-gradient-to-r from-purple-50 to-pink-50 border-b"></div>
-            <div id="modalBody" class="p-5 overflow-y-auto" style="max-height: calc(85vh - 180px);"></div>
-            <div class="p-4 border-t bg-gray-50 flex items-center justify-between">
-                <a id="modalGithub" href="#" target="_blank" class="text-purple-600 hover:text-purple-800 text-sm flex items-center gap-1">📂 查看源代码</a>
-                <div class="flex gap-2">
-                    <button onclick="closeModal()" class="px-4 py-2 rounded-lg border border-gray-200 text-gray-600 hover:bg-gray-100 text-sm">关闭</button>
-                    <button onclick="installPlugin()" class="btn-primary px-4 py-2 rounded-lg text-white text-sm">🔗 前往安装</button>
-                </div>
-            </div>
+      <div class="hero-bar">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input id="search-input" class="search-input" type="search" placeholder="搜索插件名称、ID、关键词、触发词或作者..." autocomplete="off">
+          <span class="search-kbd">/</span>
         </div>
+        <div class="stats-strip" id="stats-strip">
+          <span class="stat-pill">插件 <strong id="stat-total">--</strong></span>
+          <span class="stat-pill">分类 <strong id="stat-cats">--</strong></span>
+          <span class="stat-pill">累计下载 <strong id="stat-downloads">--</strong></span>
+          <span class="stat-pill">更新于 <strong id="stat-updated">--</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="filter-section" aria-label="筛选栏">
+      <div class="cat-pills" id="category-pills"></div>
+      <div class="sub-filters">
+        <div class="sub-filters-left">
+          <select id="role-filter" class="select-control" aria-label="按角色筛选">
+            <option value="">全部运行角色</option>
+            <option value="tool_provider">🔧 提供工具 (tool_provider)</option>
+            <option value="interceptor">⚡ 消息拦截 (interceptor)</option>
+            <option value="rewriter">✏️ 改写回复 (rewriter)</option>
+            <option value="observer">👁️ 只观察 (observer)</option>
+          </select>
+          <select id="perm-filter" class="select-control" aria-label="按权限筛选">
+            <option value="">全部权限要求</option>
+            <option value="zero">✓ 仅看零权限（纯本地）</option>
+            <option value="need">⚠ 需要额外权限</option>
+          </select>
+          <select id="sort-select" class="select-control" aria-label="排序方式">
+            <option value="name">默认排序（名称）</option>
+            <option value="downloads">下载量优先</option>
+            <option value="rating">评分优先</option>
+            <option value="featured">精选优先</option>
+          </select>
+        </div>
+        <div id="result-meta" class="result-meta">正在加载插件索引...</div>
+      </div>
+    </section>
+
+    <section id="plugin-stage" aria-live="polite">
+      <div class="skeleton-grid">
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>White Salary（白）开源插件市场 · 所有插件遵循 MIT 协议与加载前静态筛查</div>
+    <div class="footer-links">
+      <a href="https://whitesalary-plugins-web.vercel.app">在线提交与开发者中心</a>
+      <a href="https://github.com/VBHC-UHY/whitesalary-plugins" target="_blank" rel="noopener">插件数据总仓</a>
+      <a href="https://github.com/VBHC-UHY/whitesalary-plugins/pulls" target="_blank" rel="noopener">Pull Requests</a>
+      <a href="https://github.com/VBHC-UHY/white-salary" target="_blank" rel="noopener">主仓库</a>
     </div>
-    
-    <!-- 截图放大弹窗 -->
-    <div id="screenshotModal" class="fixed inset-0 bg-black/90 flex items-center justify-center z-[60] p-4 hidden" onclick="closeScreenshot()">
-        <img id="screenshotImg" src="" class="max-w-full max-h-[90vh] rounded-lg shadow-2xl" onclick="event.stopPropagation()">
-        <button onclick="closeScreenshot()" class="absolute top-4 right-4 w-10 h-10 bg-white rounded-full shadow-lg flex items-center justify-center text-gray-600 hover:bg-gray-100">
-            ✕
-        </button>
+  </footer>
+
+  <!-- Detail Modal -->
+  <div id="detail-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="card-title-wrap">
+          <div id="modal-emoji" class="card-emoji">📦</div>
+          <div>
+            <h2 id="modal-title" style="font-size:19px;font-weight:800;line-height:1.3;"></h2>
+            <div id="modal-subtitle" style="font-size:12.5px;color:var(--text-muted);margin-top:2px;"></div>
+          </div>
+        </div>
+        <button id="modal-close" class="icon-btn" type="button" aria-label="关闭详情">✕</button>
+      </div>
+      <div class="modal-tabs">
+        <button class="modal-tab active" type="button" data-modal-tab="overview">📋 详情与用法</button>
+        <button class="modal-tab" type="button" data-modal-tab="source">📄 审阅源码 (plugin.py)</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div class="modal-footer">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="modal-copy-id" class="btn btn-secondary btn-sm" type="button">复制插件 ID</button>
+          <a id="modal-raw-link" class="btn btn-secondary btn-sm" href="#" target="_blank" rel="noopener">下载 plugin.py</a>
+          <a id="modal-gh-link" class="btn btn-secondary btn-sm" href="#" target="_blank" rel="noopener">GitHub 目录 ↗</a>
+        </div>
+        <button id="modal-done" class="btn btn-primary btn-sm" type="button">关闭</button>
+      </div>
     </div>
+  </div>
 
-    <script>
-        const GITHUB_RAW = 'https://raw.githubusercontent.com/VBHC-UHY/whitesalary-plugins/main/plugins.json';
-        const GITHUB_REPO = 'https://github.com/VBHC-UHY/whitesalary-plugins/tree/main/plugins/';
-        const LOCAL_URL = 'http://127.0.0.1:5266';
-        
-        let plugins = [];
-        let currentPlugin = null;
-        let currentCat = '';
-        let currentTag = 'all';
-        let sortBy = 'default';  // 排序方式
-        let selectedAuthor = '';  // 作者筛选
-        let myRatings = {};
-        let viewedVersions = {};  // 已查看的插件版本 {pluginId: version}
-        let favorites = [];  // 收藏列表
-        let searchHistory = [];  // 搜索历史
-        let pluginComments = {};  // 评论
-        let newComment = '';  // 新评论
-        
-        // 分类图标
-        const icons = {
-            '娱乐游戏': '🎮', '实用工具': '🛠️', '社交互动': '💬', 'AI增强': '🤖',
-            '音乐音频': '🎵', '图片处理': '🖼️', '视频相关': '📹', '媒体综合': '📺',
-            '新闻资讯': '📰', '天气日历': '🌤️', '网络搜索': '🔍', '翻译语言': '🌐',
-            '自动化': '⚡', '提醒备忘': '⏰', '数据处理': '📊', '开发工具': '💻',
-            '占卜算命': '🔮', '趣味恶搞': '🃏', '角色扮演': '🎭', '抽奖随机': '🎰',
-            '生活服务': '🏠', '学习教育': '📚', '财务金融': '💰', '健康运动': '💪',
-            '群管理': '👮', '数据统计': '📈', '群互动': '🎉', '系统管理': '⚙️', '其他': '📦'
-        };
+  <div id="toast" class="toast" role="status"></div>
 
-        const DEFAULT_ROLES = ['interceptor', 'rewriter', 'tool_provider'];
-        const DEFAULT_PLATFORMS = ['all'];
-        const ROLE_LABELS = {
-            interceptor: '抢答',
-            rewriter: '改写',
-            tool_provider: '工具',
-            observer: '观察'
-        };
+  <script>
+    (function () {
+      'use strict';
 
-        function asList(value) {
-            if (value === undefined || value === null || value === '') return [];
-            if (Array.isArray(value)) return value;
-            if (typeof value === 'string') {
-                return value.replace(/，/g, ',').split(/[\n,]/).map(v => v.trim()).filter(Boolean);
-            }
-            return [value];
-        }
+      const REPO = 'VBHC-UHY/whitesalary-plugins';
+      const CATEGORY_META = {
+        '实用工具': { emoji: '🔧', order: 1 },
+        '娱乐游戏': { emoji: '🎮', order: 2 },
+        '社交互动': { emoji: '💬', order: 3 },
+        '天气日历': { emoji: '☀️', order: 4 },
+        '翻译语言': { emoji: '🌐', order: 5 },
+        '新闻资讯': { emoji: '📰', order: 6 },
+        'AI增强': { emoji: '🤖', order: 7 },
+        '音乐音频': { emoji: '🎵', order: 8 },
+        '图片处理': { emoji: '🖼️', order: 9 },
+        '自动化': { emoji: '⚡', order: 10 },
+        '群管理': { emoji: '🛡️', order: 11 },
+        '其他': { emoji: '📦', order: 99 },
+      };
+      const ROLE_META = {
+        tool_provider: '🔧 提供工具',
+        interceptor: '⚡ 消息拦截',
+        rewriter: '✏️ 改写回复',
+        observer: '👁️ 只观察',
+      };
+      const PERM_LABELS = {
+        network: '网络请求 (network)',
+        filesystem: '本地文件 (filesystem)',
+        database: '数据库 (database)',
+        threads: '后台线程 (threads)',
+        extra_imports: '第三方依赖 (extra_imports)',
+      };
 
-        function normalizeDependencies(value) {
-            if (!value) return {};
-            if (typeof value === 'object' && !Array.isArray(value)) return value;
-            const python = asList(value);
-            return python.length ? { python } : {};
-        }
+      const state = {
+        plugins: [],
+        lastUpdated: '',
+        category: '全部',
+        search: '',
+        role: '',
+        perm: '',
+        sort: 'name',
+        activePlugin: null,
+        modalTab: 'overview',
+        sourceCache: {},
+      };
 
-        function normalizePlugin(plugin) {
-            const roles = asList(plugin.roles);
-            const platforms = asList(plugin.platforms);
-            return {
-                schema_version: 2,
-                roles: roles.length ? roles : DEFAULT_ROLES,
-                platforms: platforms.length ? platforms : DEFAULT_PLATFORMS,
-                permissions: asList(plugin.permissions),
-                requires_service: asList(plugin.requires_service || plugin.requires_services),
-                assets: asList(plugin.assets),
-                dependencies: normalizeDependencies(plugin.dependencies),
-                ...plugin,
-                roles: roles.length ? roles : DEFAULT_ROLES,
-                platforms: platforms.length ? platforms : DEFAULT_PLATFORMS,
-                permissions: asList(plugin.permissions),
-                requires_service: asList(plugin.requires_service || plugin.requires_services),
-                assets: asList(plugin.assets),
-                dependencies: normalizeDependencies(plugin.dependencies)
-            };
-        }
+      const els = {
+        stage: document.getElementById('plugin-stage'),
+        catPills: document.getElementById('category-pills'),
+        search: document.getElementById('search-input'),
+        role: document.getElementById('role-filter'),
+        perm: document.getElementById('perm-filter'),
+        sort: document.getElementById('sort-select'),
+        resultMeta: document.getElementById('result-meta'),
+        statTotal: document.getElementById('stat-total'),
+        statCats: document.getElementById('stat-cats'),
+        statDownloads: document.getElementById('stat-downloads'),
+        statUpdated: document.getElementById('stat-updated'),
+        refreshBtn: document.getElementById('refresh-btn'),
+        themeBtn: document.getElementById('theme-toggle'),
+        modal: document.getElementById('detail-modal'),
+        modalEmoji: document.getElementById('modal-emoji'),
+        modalTitle: document.getElementById('modal-title'),
+        modalSubtitle: document.getElementById('modal-subtitle'),
+        modalBody: document.getElementById('modal-body'),
+        modalClose: document.getElementById('modal-close'),
+        modalDone: document.getElementById('modal-done'),
+        modalCopyId: document.getElementById('modal-copy-id'),
+        modalRawLink: document.getElementById('modal-raw-link'),
+        modalGhLink: document.getElementById('modal-gh-link'),
+        toast: document.getElementById('toast'),
+      };
 
-        function normalizePlugins(rawPlugins) {
-            return (rawPlugins || []).filter(Boolean).map(normalizePlugin);
-        }
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
 
-        function roleLabel(role) {
-            return ROLE_LABELS[role] || role;
-        }
+      function showToast(msg) {
+        els.toast.textContent = msg;
+        els.toast.classList.add('show');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => els.toast.classList.remove('show'), 2200);
+      }
 
-        function badgeClass(color) {
-            return {
-                purple: 'bg-purple-50 text-purple-600',
-                blue: 'bg-blue-50 text-blue-600',
-                amber: 'bg-amber-50 text-amber-600',
-                rose: 'bg-rose-50 text-rose-600',
-                gray: 'bg-gray-100 text-gray-600'
-            }[color] || 'bg-gray-100 text-gray-600';
-        }
+      function categoryEmoji(cat) {
+        return (CATEGORY_META[cat] && CATEGORY_META[cat].emoji) || '📦';
+      }
 
-        function renderBadges(items, color = 'purple') {
-            const cls = badgeClass(color);
-            return asList(items).map(item =>
-                `<span class="px-2 py-0.5 rounded-full ${cls} text-xs">${item}</span>`
-            ).join('');
-        }
+      // Theme initialization
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        els.themeBtn.textContent = theme === 'dark' ? '☀️' : '🌙';
+        try { localStorage.setItem('ws_market_theme', theme); } catch (_) {}
+      }
+      const savedTheme = (() => {
+        try { return localStorage.getItem('ws_market_theme'); } catch (_) { return null; }
+      })();
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      applyTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
+      els.themeBtn.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+      });
 
-        function renderDependencyBadges(dependencies) {
-            const deps = normalizeDependencies(dependencies);
-            const python = asList(deps.python);
-            return python.length ? renderBadges(python, 'gray') : '';
-        }
-        
-        // ========== 已查看版本管理 ==========
-        function loadViewedVersions() {
-            try {
-                const saved = localStorage.getItem('plugin_viewed_versions');
-                if (saved) viewedVersions = JSON.parse(saved);
-            } catch (e) { viewedVersions = {}; }
-        }
-        
-        function saveViewedVersions() {
-            try {
-                localStorage.setItem('plugin_viewed_versions', JSON.stringify(viewedVersions));
-            } catch (e) {}
-        }
-        
-        // 标记插件为已查看（记录当前版本）
-        function markAsViewed(pluginId, version) {
-            viewedVersions[pluginId] = version;
-            saveViewedVersions();
-        }
-        
-        // 检查插件是否有"新"内容（版本比已查看的新）
-        function isNewForUser(plugin) {
-            if (!plugin) return false;
-            const viewedVer = viewedVersions[plugin.id];
-            // 如果从未查看过，就是新的
-            if (!viewedVer) return true;
-            // 如果当前版本比已查看版本新，就是新的
-            return compareVersions(plugin.version, viewedVer) > 0;
-        }
-        
-        // 比较版本号
-        function compareVersions(v1, v2) {
-            if (!v1 || !v2) return 0;
-            const p1 = v1.split('.').map(n => parseInt(n) || 0);
-            const p2 = v2.split('.').map(n => parseInt(n) || 0);
-            for (let i = 0; i < Math.max(p1.length, p2.length); i++) {
-                const a = p1[i] || 0, b = p2[i] || 0;
-                if (a > b) return 1;
-                if (a < b) return -1;
-            }
-            return 0;
-        }
-        
-        // ========== 评分系统 ==========
-        function loadMyRatings() {
-            try {
-                const saved = localStorage.getItem('plugin_my_ratings_view');
-                if (saved) myRatings = JSON.parse(saved);
-            } catch (e) { myRatings = {}; }
-        }
-        
-        function saveMyRatings() {
-            try {
-                localStorage.setItem('plugin_my_ratings_view', JSON.stringify(myRatings));
-            } catch (e) {}
-        }
-        
-        function getMyRating(pluginId) {
-            return myRatings[pluginId] || 0;
-        }
-        
-        function ratePlugin(pluginId, rating, event) {
-            if (event) event.stopPropagation();
-            if (!pluginId) return;
-            
-            if (myRatings[pluginId] === rating) {
-                delete myRatings[pluginId];
-                showToast('已取消评分');
-            } else {
-                myRatings[pluginId] = rating;
-                showToast('已评分 ' + rating + ' 星 ⭐');
-            }
-            saveMyRatings();
-            if (currentPlugin) showDetail(currentPlugin.id);
-        }
-        
-        function renderStars(rating, interactive, pluginId) {
-            let html = '';
-            const filled = Math.round(rating || 5);
-            for (let i = 1; i <= 5; i++) {
-                if (interactive) {
-                    const myR = getMyRating(pluginId);
-                    const isActive = myR ? i <= myR : i <= filled;
-                    html += `<button onclick="ratePlugin('${pluginId}',${i},event)" 
-                            class="text-lg transition-transform hover:scale-125 focus:outline-none ${isActive ? 'text-amber-400' : 'text-gray-300'}">★</button>`;
-                } else {
-                    html += `<span class="text-sm ${i <= filled ? 'text-amber-400' : 'text-gray-300'}">★</span>`;
-                }
-            }
-            return html;
-        }
-        
-        function showToast(msg) {
-            const toast = document.createElement('div');
-            toast.className = 'fixed bottom-4 left-1/2 -translate-x-1/2 bg-gray-800 text-white px-4 py-2 rounded-lg shadow-lg z-[100] text-sm';
-            toast.textContent = msg;
-            document.body.appendChild(toast);
-            setTimeout(() => toast.remove(), 2000);
-        }
-        
-        // ========== 评论功能 ==========
-        function loadComments() {
-            try {
-                const saved = localStorage.getItem('plugin_comments_view');
-                if (saved) pluginComments = JSON.parse(saved);
-            } catch (e) { pluginComments = {}; }
-        }
-        
-        function saveComments() {
-            try {
-                localStorage.setItem('plugin_comments_view', JSON.stringify(pluginComments));
-            } catch (e) {}
-        }
-        
-        function getPluginComments(pluginId) {
-            return pluginComments[pluginId] || [];
-        }
-        
-        function addComment(pluginId) {
-            const input = document.getElementById('commentInput');
-            const content = input.value.trim();
-            if (!content) {
-                showToast('请输入评论内容');
-                return;
-            }
-            
-            if (!pluginComments[pluginId]) {
-                pluginComments[pluginId] = [];
-            }
-            
-            pluginComments[pluginId].push({
-                id: Date.now(),
-                content: content,
-                time: new Date().toISOString(),
-                user: '我'
-            });
-            
-            saveComments();
-            input.value = '';
-            renderComments(pluginId);
-            showToast('💬 评论成功');
-        }
-        
-        function deleteComment(pluginId, commentId) {
-            if (!pluginComments[pluginId]) return;
-            pluginComments[pluginId] = pluginComments[pluginId].filter(c => c.id !== commentId);
-            saveComments();
-            renderComments(pluginId);
-            showToast('评论已删除');
-        }
-        
-        function formatCommentTime(isoTime) {
-            const date = new Date(isoTime);
-            const now = new Date();
-            const diff = (now - date) / 1000;
-            
-            if (diff < 60) return '刚刚';
-            if (diff < 3600) return Math.floor(diff / 60) + '分钟前';
-            if (diff < 86400) return Math.floor(diff / 3600) + '小时前';
-            if (diff < 604800) return Math.floor(diff / 86400) + '天前';
-            return date.toLocaleDateString('zh-CN');
-        }
-        
-        function renderComments(pluginId) {
-            const container = document.getElementById('commentsContainer');
-            const comments = getPluginComments(pluginId);
-            
-            if (comments.length === 0) {
-                container.innerHTML = '<div class="text-center py-6 text-gray-400"><span class="text-3xl mb-2 block">💭</span><p class="text-sm">暂无评论，来说两句吧~</p></div>';
-                return;
-            }
-            
-            container.innerHTML = comments.map(c => `
-                <div class="bg-gray-50 rounded-xl p-3 group">
-                    <div class="flex items-center justify-between mb-2">
-                        <div class="flex items-center gap-2">
-                            <span class="w-6 h-6 rounded-full bg-purple-100 text-purple-600 flex items-center justify-center text-xs">👤</span>
-                            <span class="text-sm font-medium text-gray-700">${c.user}</span>
-                            <span class="text-xs text-gray-400">${formatCommentTime(c.time)}</span>
-                        </div>
-                        <button onclick="deleteComment('${pluginId}', ${c.id})" class="opacity-0 group-hover:opacity-100 text-gray-400 hover:text-red-500 text-xs">删除</button>
-                    </div>
-                    <p class="text-gray-600 text-sm pl-8">${c.content}</p>
-                </div>
-            `).join('');
-            
-            document.getElementById('commentCount').textContent = '(' + comments.length + '条)';
-        }
-        
-        // ========== 搜索历史 ==========
-        function loadSearchHistory() {
-            try {
-                const saved = localStorage.getItem('plugin_search_history_view');
-                if (saved) searchHistory = JSON.parse(saved);
-            } catch (e) { searchHistory = []; }
-        }
-        
-        function saveSearchHistory() {
-            try {
-                localStorage.setItem('plugin_search_history_view', JSON.stringify(searchHistory.slice(0, 10)));
-            } catch (e) {}
-        }
-        
-        function addSearchHistory(query) {
-            if (!query || query.trim().length < 2) return;
-            query = query.trim();
-            searchHistory = searchHistory.filter(h => h !== query);
-            searchHistory.unshift(query);
-            if (searchHistory.length > 10) searchHistory = searchHistory.slice(0, 10);
-            saveSearchHistory();
-        }
-        
-        function useSearchHistory(query) {
-            document.getElementById('searchInput').value = query;
-            hideSearchHistory();
-            render();
-            renderFeatured();
-        }
-        
-        function removeSearchHistory(query, event) {
-            if (event) event.stopPropagation();
-            searchHistory = searchHistory.filter(h => h !== query);
-            saveSearchHistory();
-            renderSearchHistory();
-        }
-        
-        function clearSearchHistory() {
-            searchHistory = [];
-            saveSearchHistory();
-            hideSearchHistory();
-        }
-        
-        function showSearchHistoryDropdown() {
-            if (searchHistory.length > 0) {
-                document.getElementById('searchHistoryDropdown').classList.remove('hidden');
-                renderSearchHistory();
-            }
-        }
-        
-        function hideSearchHistory() {
-            setTimeout(() => {
-                document.getElementById('searchHistoryDropdown').classList.add('hidden');
-            }, 200);
-        }
-        
-        function renderSearchHistory() {
-            const container = document.getElementById('searchHistoryList');
-            container.innerHTML = searchHistory.map(h => `
-                <div onclick="useSearchHistory('${h}')" class="flex items-center justify-between px-4 py-2 hover:bg-gray-50 cursor-pointer">
-                    <span class="text-gray-700">${h}</span>
-                    <button onclick="event.stopPropagation(); removeSearchHistory('${h}', event)" class="text-gray-400 hover:text-red-500">✕</button>
-                </div>
-            `).join('');
-        }
-        
-        // ========== 作者筛选 ==========
-        function filterByAuthor(author) {
-            selectedAuthor = author;
-            currentCat = '';
-            currentTag = 'all';
-            document.getElementById('searchInput').value = '';
-            document.querySelectorAll('.cat-item').forEach(item => {
-                item.classList.toggle('active', item.dataset.cat === '');
-            });
-            render();
-            renderFeatured();
-            showToast('👤 显示 ' + author + ' 的所有插件');
-        }
-        
-        function clearAuthorFilter() {
-            selectedAuthor = '';
-            render();
-            renderFeatured();
-        }
-        
-        function getAuthorPluginCount(author) {
-            return plugins.filter(p => p.author === author).length;
-        }
-        
-        // ========== 收藏功能 ==========
-        function loadFavorites() {
-            try {
-                const saved = localStorage.getItem('plugin_favorites_view');
-                if (saved) favorites = JSON.parse(saved);
-            } catch (e) { favorites = []; }
-        }
-        
-        function saveFavorites() {
-            try {
-                localStorage.setItem('plugin_favorites_view', JSON.stringify(favorites));
-            } catch (e) {}
-        }
-        
-        function isFavorite(pluginId) {
-            return favorites.includes(pluginId);
-        }
-        
-        function toggleFavorite(pluginId, event) {
-            if (event) event.stopPropagation();
-            if (!pluginId) return;
-            
-            if (isFavorite(pluginId)) {
-                favorites = favorites.filter(id => id !== pluginId);
-                showToast('已取消收藏');
-            } else {
-                favorites.push(pluginId);
-                showToast('❤️ 已收藏');
-            }
-            saveFavorites();
-            render();
-            renderFeatured();
-        }
-        
-        function getFavoritesCount() {
-            return favorites.length;
-        }
-        
-        // ========== 排序功能 ==========
-        function sortChange(value) {
-            sortBy = value;
-            render();
-            renderFeatured();
-        }
-        
-        function sortPluginList(list) {
-            if (sortBy === 'default') return list;
-            
-            return [...list].sort((a, b) => {
-                switch (sortBy) {
-                    case 'downloads_desc':
-                        return (b.downloads || 0) - (a.downloads || 0);
-                    case 'downloads_asc':
-                        return (a.downloads || 0) - (b.downloads || 0);
-                    case 'rating_desc':
-                        return (b.rating || 5) - (a.rating || 5);
-                    case 'rating_asc':
-                        return (a.rating || 5) - (b.rating || 5);
-                    case 'name_asc':
-                        return (a.cn_name || a.name || '').localeCompare(b.cn_name || b.name || '', 'zh-CN');
-                    case 'name_desc':
-                        return (b.cn_name || b.name || '').localeCompare(a.cn_name || a.name || '', 'zh-CN');
-                    default:
-                        return 0;
-                }
-            });
-        }
-        
-        // ========== 标签筛选 ==========
-        function filterTag(tag) {
-            currentTag = tag;
-            document.querySelectorAll('.tag-btn').forEach(btn => {
-                btn.classList.toggle('active', btn.id === 'tag-' + tag);
-                btn.classList.toggle('ring-2', btn.id === 'tag-' + tag);
-                btn.classList.toggle('ring-offset-1', btn.id === 'tag-' + tag);
-            });
-            render();
-        }
-        
-        function matchTag(plugin, tag) {
-            switch (tag) {
-                case 'all': return true;
-                case 'free': return !plugin.price || plugin.price === 0;
-                case 'hot': return (plugin.downloads || 0) >= 100;
-                case 'new': return isNewForUser(plugin);  // 用户未查看过此版本
-                case 'featured': return plugin.featured === true;
-                case 'highrated': return (plugin.rating || 5) >= 4.5;
-                case 'favorites': return isFavorite(plugin.id);
-                default: return true;
-            }
-        }
-        
-        // ========== 分类筛选 ==========
-        function filterCat(cat) {
-            currentCat = cat;
-            document.querySelectorAll('.cat-item').forEach(item => {
-                item.classList.toggle('active', item.dataset.cat === cat);
-            });
-            document.getElementById('catTitle').textContent = cat ? (icons[cat] || '📦') + ' ' + cat : '所有插件';
-            render();
-        }
-        
-        // ========== 截图功能 ==========
-        function showScreenshot(url) {
-            document.getElementById('screenshotImg').src = url;
-            document.getElementById('screenshotModal').classList.remove('hidden');
-        }
-        
-        function closeScreenshot() {
-            document.getElementById('screenshotModal').classList.add('hidden');
-        }
-        
-        // ========== 初始化 ==========
-        async function init() {
-            loadMyRatings();
-            loadViewedVersions();
-            loadFavorites();
-            loadSearchHistory();
-            loadComments();
-            try {
-                let data;
-                try {
-                    const apiRes = await fetch('/api/plugins');
-                    if (apiRes.ok) {
-                        data = await apiRes.json();
-                        if (data.success) {
-                            plugins = normalizePlugins(data.plugins || []);
-                        } else {
-                            throw new Error('API返回失败');
-                        }
-                    } else {
-                        throw new Error('API不可用');
-                    }
-                } catch (apiErr) {
-                    console.log('API代理不可用，回退到GitHub Raw:', apiErr.message);
-                    const rawRes = await fetch(GITHUB_RAW + '?t=' + Date.now());
-                    if (!rawRes.ok) throw new Error('HTTP ' + rawRes.status);
-                    data = await rawRes.json();
-                    plugins = normalizePlugins(data.plugins || []);
-                }
-                
-                // 统计
-                const totalDownloads = plugins.reduce((sum, p) => sum + (p.downloads || 0), 0);
-                document.getElementById('stat-total').textContent = plugins.length;
-                document.getElementById('stat-featured').textContent = plugins.filter(p => p.featured).length;
-                document.getElementById('stat-downloads').textContent = totalDownloads >= 1000 ? (totalDownloads / 1000).toFixed(1) + 'k' : totalDownloads;
-                
-                render();
-                renderFeatured();
-            } catch (err) {
-                document.getElementById('pluginList').innerHTML = 
-                    '<div class="col-span-full text-center py-12">' +
-                    '<div class="text-4xl mb-3">😢</div>' +
-                    '<p class="text-gray-500">加载失败: ' + err.message + '</p></div>';
-            }
-        }
-        
-        function renderFeatured() {
-            const featured = plugins.filter(p => p.featured);
-            const area = document.getElementById('featuredArea');
-            const list = document.getElementById('featuredList');
-            if (featured.length === 0 || currentCat || currentTag !== 'all') { 
-                area.classList.add('hidden'); 
-                return; 
-            }
-            area.classList.remove('hidden');
-            list.innerHTML = featured.map(p => makeCard(p, true)).join('');
-        }
-        
-        function render() {
-            const search = (document.getElementById('searchInput')?.value || '').toLowerCase();
-            let list = plugins;
-            
-            // 搜索
-            if (search) {
-                list = list.filter(p => 
-                    (p.cn_name || '').toLowerCase().includes(search) ||
-                    (p.name || '').toLowerCase().includes(search) ||
-                    (p.description || '').toLowerCase().includes(search) ||
-                    (p.author || '').toLowerCase().includes(search) ||
-                    asList(p.roles).join(' ').toLowerCase().includes(search) ||
-                    asList(p.platforms).join(' ').toLowerCase().includes(search) ||
-                    asList(p.permissions).join(' ').toLowerCase().includes(search) ||
-                    asList(p.requires_service).join(' ').toLowerCase().includes(search)
-                );
-            }
-            
-            // 分类
-            if (currentCat) {
-                list = list.filter(p => p.category === currentCat);
-            }
-            
-            // 标签
-            if (currentTag !== 'all') {
-                list = list.filter(p => matchTag(p, currentTag));
-            }
-            
-            // 作者
-            if (selectedAuthor) {
-                list = list.filter(p => p.author === selectedAuthor);
-            }
-            
-            // 应用排序
-            list = sortPluginList(list);
-            
-            document.getElementById('countText').textContent = '(' + list.length + '个)';
-            
-            // 隐藏/显示精选
-            const featuredArea = document.getElementById('featuredArea');
-            if (search || currentCat || currentTag !== 'all') {
-                featuredArea.classList.add('hidden');
-            } else {
-                renderFeatured();
-            }
-            
-            const container = document.getElementById('pluginList');
-            if (list.length === 0) {
-                container.innerHTML = '<div class="col-span-full text-center py-12">' +
-                    '<div class="text-4xl mb-3">🔍</div>' +
-                    '<p class="text-gray-500">没有找到匹配的插件</p></div>';
-                return;
-            }
-            container.innerHTML = list.map(p => makeCard(p)).join('');
-        }
-        
-        function makeCard(p, featured) {
-            const icon = icons[p.category] || '📦';
-            const isNew = isNewForUser(p);  // 用户未查看过此版本
-            const isHot = (p.downloads || 0) >= 100;
-            
-            return `<div onclick="showDetail('${p.id}')" class="plugin-card cursor-pointer ${featured ? 'featured-card' : ''}" style="position:relative">
-                ${isNew ? '<span class="new-badge">NEW</span>' : ''}
-                <button onclick="event.stopPropagation(); toggleFavorite('${p.id}', event)" 
-                        class="absolute top-2 right-2 w-7 h-7 rounded-full flex items-center justify-center transition-all ${isFavorite(p.id) ? 'bg-pink-100 text-pink-500' : 'bg-gray-100 text-gray-400 hover:bg-pink-50'}">
-                    ${isFavorite(p.id) ? '❤️' : '🤍'}
-                </button>
-                <div class="flex items-start gap-3 mb-2 pr-8">
-                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-purple-100 to-pink-100 flex items-center justify-center text-lg">${icon}</div>
-                    <div class="flex-1 min-w-0">
-                        <div class="flex items-center gap-1 flex-wrap">
-                            <h3 class="font-bold text-gray-800 truncate text-sm">${p.cn_name || p.name}</h3>
-                            ${p.featured ? '<span class="bg-amber-400 text-white text-xs px-1 rounded">精选</span>' : ''}
-                            ${isHot ? '<span class="bg-red-400 text-white text-xs px-1 rounded">热门</span>' : ''}
-                        </div>
-                        <p class="text-xs text-gray-400">v${p.version} · <span onclick="event.stopPropagation(); filterByAuthor('${p.author}')" class="cursor-pointer hover:text-purple-500 hover:underline">${p.author}</span></p>
-                    </div>
-                </div>
-                <p class="text-gray-600 text-xs mb-2 line-clamp-2">${p.description}</p>
-                <div class="flex flex-wrap gap-1 mb-2">
-                    ${renderBadges(asList(p.roles).map(roleLabel), 'blue')}
-                    ${asList(p.platforms).includes('all') ? '' : renderBadges(p.platforms, 'gray')}
-                </div>
-                <div class="flex items-center justify-between">
-                    <span class="px-2 py-0.5 rounded-full bg-purple-50 text-purple-600 text-xs">${p.category}</span>
-                    <div class="flex items-center gap-2 text-xs text-gray-400">
-                        <span>⬇️${p.downloads || 0}</span>
-                        <span class="flex items-center gap-0.5">
-                            <span class="text-amber-400">★</span>${(p.rating || 5).toFixed(1)}
-                        </span>
-                    </div>
-                </div>
-            </div>`;
-        }
-        
-        function showDetail(id) {
-            currentPlugin = plugins.find(p => p.id === id);
-            if (!currentPlugin) return;
-            
-            // 标记为已查看此版本，NEW标签会消失
-            markAsViewed(currentPlugin.id, currentPlugin.version);
-            
-            const icon = icons[currentPlugin.category] || '📦';
-            const isNew = false;  // 已经查看了，不再显示NEW
-            const isHot = (currentPlugin.downloads || 0) >= 100;
-            
-            // 头部
-            let headerHtml = `
-                <div class="flex items-center gap-4">
-                    <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-purple-100 to-pink-100 flex items-center justify-center text-3xl">${icon}</div>
-                    <div class="flex-1">
-                        <div class="flex items-center gap-2 flex-wrap">
-                            <h2 class="text-xl font-bold text-gray-800">${currentPlugin.cn_name || currentPlugin.name}</h2>
-                            ${currentPlugin.featured ? '<span class="bg-amber-400 text-white text-xs px-2 py-0.5 rounded-full">⭐ 精选</span>' : ''}
-                            ${isNew ? '<span class="bg-blue-500 text-white text-xs px-2 py-0.5 rounded-full">✨ 新品</span>' : ''}
-                            ${isHot ? '<span class="bg-red-500 text-white text-xs px-2 py-0.5 rounded-full">🔥 热门</span>' : ''}
-                        </div>
-                        <p class="text-gray-500 text-sm mt-1">
-                            <span>📦 v${currentPlugin.version}</span>
-                            <span class="mx-2">·</span>
-                            <span>👤 ${currentPlugin.author}</span>
-                            <span class="mx-2">·</span>
-                            <span>⬇️ ${currentPlugin.downloads || 0}次下载</span>
-                        </p>
-                    </div>
-                </div>`;
-            document.getElementById('modalHeader').innerHTML = headerHtml;
-            
-            // 内容
-            let bodyHtml = '<div class="space-y-4">';
-            
-            // 评分区域
-            const myRating = getMyRating(currentPlugin.id);
-            bodyHtml += `
-                <div class="bg-gradient-to-r from-purple-50 to-pink-50 p-4 rounded-xl">
-                    <div class="flex items-center justify-between flex-wrap gap-2">
-                        <div class="flex items-center gap-3">
-                            <span class="text-sm text-gray-600">社区评分:</span>
-                            <div class="flex items-center gap-1">
-                                ${renderStars(currentPlugin.rating || 5, false, currentPlugin.id)}
-                                <span class="text-sm font-bold text-amber-600 ml-1">${(currentPlugin.rating || 5).toFixed(1)}</span>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-3">
-                            <span class="text-sm text-gray-600">我的评分:</span>
-                            <div class="flex items-center gap-1">
-                                ${renderStars(myRating || currentPlugin.rating || 5, true, currentPlugin.id)}
-                                ${myRating ? `<span class="text-xs text-gray-400 ml-1">(${myRating}分)</span>` : '<span class="text-xs text-gray-400 ml-1">点击评分</span>'}
-                            </div>
-                        </div>
-                    </div>
-                </div>`;
-            
-            const roleBadges = renderBadges(asList(currentPlugin.roles).map(roleLabel), 'blue');
-            const platformBadges = renderBadges(currentPlugin.platforms, 'gray');
-            const permissionBadges = renderBadges(currentPlugin.permissions, 'rose');
-            const serviceBadges = renderBadges(currentPlugin.requires_service, 'amber');
-            const dependencyBadges = renderDependencyBadges(currentPlugin.dependencies);
-            const assetBadges = renderBadges(currentPlugin.assets, 'gray');
+      function renderStats() {
+        const cats = new Set(state.plugins.map((p) => p.category || '其他'));
+        const downloads = state.plugins.reduce((sum, p) => sum + (Number(p.downloads) || 0), 0);
+        els.statTotal.textContent = String(state.plugins.length);
+        els.statCats.textContent = String(cats.size);
+        els.statDownloads.textContent = downloads.toLocaleString('zh-CN');
+        els.statUpdated.textContent = state.lastUpdated || '刚刚';
+      }
 
-            if (roleBadges || platformBadges || permissionBadges || serviceBadges || dependencyBadges || assetBadges) {
-                bodyHtml += `
-                    <div class="bg-white border border-gray-100 p-4 rounded-xl space-y-3">
-                        <h3 class="font-bold text-gray-700 text-sm">插件元信息</h3>
-                        ${roleBadges ? `<div><span class="text-xs text-gray-400 mr-2">角色</span><div class="inline-flex flex-wrap gap-1">${roleBadges}</div></div>` : ''}
-                        ${platformBadges ? `<div><span class="text-xs text-gray-400 mr-2">平台</span><div class="inline-flex flex-wrap gap-1">${platformBadges}</div></div>` : ''}
-                        ${permissionBadges ? `<div><span class="text-xs text-gray-400 mr-2">权限</span><div class="inline-flex flex-wrap gap-1">${permissionBadges}</div></div>` : ''}
-                        ${serviceBadges ? `<div><span class="text-xs text-gray-400 mr-2">服务</span><div class="inline-flex flex-wrap gap-1">${serviceBadges}</div></div>` : ''}
-                        ${dependencyBadges ? `<div><span class="text-xs text-gray-400 mr-2">Python依赖</span><div class="inline-flex flex-wrap gap-1">${dependencyBadges}</div></div>` : ''}
-                        ${assetBadges ? `<div><span class="text-xs text-gray-400 mr-2">资源</span><div class="inline-flex flex-wrap gap-1">${assetBadges}</div></div>` : ''}
-                    </div>`;
-            }
-
-            // 截图
-            if (currentPlugin.screenshots?.length > 0) {
-                bodyHtml += `
-                    <div>
-                        <h3 class="font-bold text-gray-700 mb-2 text-sm flex items-center gap-2">
-                            📸 效果截图 <span class="text-xs text-gray-400 font-normal">点击放大</span>
-                        </h3>
-                        <div class="screenshot-grid">
-                            ${currentPlugin.screenshots.map(s => `
-                                <div class="screenshot-item" onclick="event.stopPropagation(); showScreenshot('${s}')">
-                                    <img src="${s}" alt="截图" onerror="this.parentElement.innerHTML='<div class=\\'flex items-center justify-center h-full bg-gray-100 text-gray-400 text-xs\\'>加载失败</div>'">
-                                </div>
-                            `).join('')}
-                        </div>
-                    </div>`;
-            }
-            
-            // 介绍
-            bodyHtml += `
-                <div>
-                    <h3 class="font-bold text-gray-700 mb-2 text-sm">📝 插件介绍</h3>
-                    <p class="text-gray-600 bg-gray-50 p-3 rounded-lg text-sm leading-relaxed">${currentPlugin.full_description || currentPlugin.description}</p>
-                </div>`;
-            
-            // 功能特色
-            if (currentPlugin.features?.length) {
-                bodyHtml += `
-                    <div>
-                        <h3 class="font-bold text-gray-700 mb-2 text-sm">✨ 功能特色</h3>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
-                            ${currentPlugin.features.map(f => `
-                                <div class="flex items-center gap-2 text-gray-600 bg-green-50 px-3 py-2 rounded-lg text-sm">
-                                    <span class="text-green-500">✓</span>
-                                    <span>${f}</span>
-                                </div>
-                            `).join('')}
-                        </div>
-                    </div>`;
-            }
-            
-            // 命令
-            if (currentPlugin.commands?.length) {
-                bodyHtml += `
-                    <div>
-                        <h3 class="font-bold text-gray-700 mb-2 text-sm">⌨️ 触发命令</h3>
-                        <div class="flex flex-wrap gap-2">
-                            ${currentPlugin.commands.map(c => `<code class="bg-purple-50 text-purple-600 px-3 py-1 rounded-lg text-sm">${c}</code>`).join('')}
-                        </div>
-                    </div>`;
-            }
-            
-            // 使用说明
-            if (currentPlugin.usage) {
-                bodyHtml += `
-                    <div>
-                        <h3 class="font-bold text-gray-700 mb-2 text-sm">💡 使用说明</h3>
-                        <p class="text-gray-600 bg-blue-50 p-3 rounded-lg text-sm">${currentPlugin.usage}</p>
-                    </div>`;
-            }
-            
-            // 更新日志
-            if (currentPlugin.changelog) {
-                bodyHtml += `
-                    <div>
-                        <h3 class="font-bold text-gray-700 mb-2 text-sm">📋 更新日志</h3>
-                        <p class="text-gray-600 bg-gray-50 p-3 rounded-lg text-sm">${currentPlugin.changelog}</p>
-                    </div>`;
-            }
-            
-            // 注意事项
-            if (currentPlugin.notes) {
-                bodyHtml += `
-                    <div>
-                        <h3 class="font-bold text-gray-700 mb-2 text-sm">⚠️ 注意事项</h3>
-                        <p class="text-gray-600 bg-amber-50 p-3 rounded-lg text-sm">${currentPlugin.notes}</p>
-                    </div>`;
-            }
-            
-            bodyHtml += '</div>';
-            document.getElementById('modalBody').innerHTML = bodyHtml;
-            document.getElementById('modalGithub').href = GITHUB_REPO + currentPlugin.id;
-            document.getElementById('modal').classList.remove('hidden');
+      function renderCategoryPills() {
+        const counts = new Map();
+        for (const p of state.plugins) {
+          const cat = p.category || '其他';
+          counts.set(cat, (counts.get(cat) || 0) + 1);
         }
-        
-        function closeModal() {
-            document.getElementById('modal').classList.add('hidden');
-            currentPlugin = null;
-            // 刷新列表，使NEW标签消失
-            render();
-            renderFeatured();
-        }
-        
-        function installPlugin() {
-            if (currentPlugin) window.open(LOCAL_URL + '/plugins/market?install=' + currentPlugin.id, '_blank');
-        }
-        
-        function goLocal() {
-            window.open(LOCAL_URL + '/plugins/market', '_blank');
-        }
-        
-        // 键盘事件
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                closeModal();
-                closeScreenshot();
-            }
+        const sortedCats = Array.from(counts.keys()).sort((a, b) => {
+          const oa = (CATEGORY_META[a] && CATEGORY_META[a].order) || 50;
+          const ob = (CATEGORY_META[b] && CATEGORY_META[b].order) || 50;
+          return oa - ob || a.localeCompare(b, 'zh-CN');
         });
-        
-        document.getElementById('searchInput')?.addEventListener('input', render);
-        
-        init();
-    </script>
+        const items = [{ name: '全部', emoji: '✨', count: state.plugins.length }].concat(
+          sortedCats.map((name) => ({ name, emoji: categoryEmoji(name), count: counts.get(name) }))
+        );
+        els.catPills.innerHTML = items.map((item) => {
+          const active = state.category === item.name ? ' active' : '';
+          return `<button type="button" class="pill${active}" data-cat="${escapeHtml(item.name)}">` +
+            `<span>${escapeHtml(item.emoji)}</span>` +
+            `<span>${escapeHtml(item.name)}</span>` +
+            `<span class="pill-count">${item.count}</span>` +
+            `</button>`;
+        }).join('');
+      }
+
+      function getFilteredPlugins() {
+        const q = state.search.trim().toLowerCase();
+        const list = state.plugins.filter((p) => {
+          if (state.category !== '全部' && (p.category || '其他') !== state.category) return false;
+          if (state.role && !(Array.isArray(p.roles) && p.roles.includes(state.role))) return false;
+          const perms = Array.isArray(p.permissions) ? p.permissions : [];
+          if (state.perm === 'zero' && perms.length > 0) return false;
+          if (state.perm === 'need' && perms.length === 0) return false;
+          if (q) {
+            const hay = [
+              p.id, p.name, p.cn_name, p.author, p.category,
+              p.description, p.full_description,
+              ...(p.keywords || []), ...(p.triggers || []),
+            ].join(' ').toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        list.sort((a, b) => {
+          if (state.sort === 'downloads') return (b.downloads || 0) - (a.downloads || 0);
+          if (state.sort === 'rating') return (b.rating || 0) - (a.rating || 0);
+          if (state.sort === 'featured') {
+            return (Number(Boolean(b.featured)) - Number(Boolean(a.featured))) ||
+              String(a.cn_name).localeCompare(String(b.cn_name), 'zh-CN');
+          }
+          return String(a.cn_name || a.id).localeCompare(String(b.cn_name || b.id), 'zh-CN');
+        });
+        return list;
+      }
+
+      function renderGrid() {
+        const list = getFilteredPlugins();
+        els.resultMeta.textContent = `显示 ${list.length} / ${state.plugins.length} 个插件`;
+
+        if (!list.length) {
+          els.stage.innerHTML =
+            `<div class="state-box">` +
+            `<div class="state-icon">🔎</div>` +
+            `<div style="font-weight:700;font-size:15px;color:var(--text);margin-bottom:6px;">没有匹配的插件</div>` +
+            `<div style="font-size:13px;margin-bottom:16px;">试试放宽关键词或切换其他分类，或者亲自提交一个新插件。</div>` +
+            `<button type="button" class="btn btn-secondary btn-sm" id="reset-filters-btn">重置筛选条件</button>` +
+            `</div>`;
+          const resetBtn = document.getElementById('reset-filters-btn');
+          if (resetBtn) {
+            resetBtn.addEventListener('click', () => {
+              state.category = '全部';
+              state.search = '';
+              state.role = '';
+              state.perm = '';
+              els.search.value = '';
+              els.role.value = '';
+              els.perm.value = '';
+              renderCategoryPills();
+              renderGrid();
+            });
+          }
+          return;
+        }
+
+        els.stage.innerHTML = `<div class="grid">${list.map((p) => {
+          const perms = Array.isArray(p.permissions) ? p.permissions : [];
+          const permBadge = perms.length
+            ? `<span class="badge badge-perm">⚠ 需权限: ${escapeHtml(perms.join(', '))}</span>`
+            : `<span class="badge badge-safe">✓ 纯本地零权限</span>`;
+          const roleBadges = (p.roles || []).slice(0, 2).map((r) =>
+            `<span class="badge badge-role">${escapeHtml(ROLE_META[r] || r)}</span>`
+          ).join('');
+          const triggers = (p.triggers || []).slice(0, 3).map((t) =>
+            `<span class="trigger-chip">${escapeHtml(t)}</span>`
+          ).join('');
+          return (
+            `<article class="card" data-plugin-id="${escapeHtml(p.id)}" tabindex="0" role="button">` +
+            `<div class="card-head">` +
+              `<div class="card-title-wrap">` +
+                `<div class="card-emoji">${escapeHtml(categoryEmoji(p.category))}</div>` +
+                `<div style="min-width:0;">` +
+                  `<div class="card-name">${escapeHtml(p.cn_name)}</div>` +
+                  `<div class="card-id">${escapeHtml(p.id)}</div>` +
+                `</div>` +
+              `</div>` +
+              `<span class="version-tag">v${escapeHtml(p.version)}</span>` +
+            `</div>` +
+            `<p class="card-desc">${escapeHtml(p.description || '暂无简介')}</p>` +
+            `<div class="badges-row">` +
+              `<span class="badge badge-cat">${escapeHtml(p.category)}</span>` +
+              permBadge +
+              roleBadges +
+            `</div>` +
+            (triggers ? `<div class="triggers-row">${triggers}</div>` : '') +
+            `<div class="card-foot">` +
+              `<div class="card-meta-left">` +
+                `<span class="card-author" title="${escapeHtml(p.author)}">@${escapeHtml(p.author)}</span>` +
+                `<span>⭐ ${escapeHtml(Number(p.rating || 5).toFixed(1))}</span>` +
+                `<span>↓ ${escapeHtml(String(p.downloads || 0))}</span>` +
+              `</div>` +
+              `<span style="color:var(--accent);font-weight:600;">详情与源码 →</span>` +
+            `</div>` +
+            `</article>`
+          );
+        }).join('')}</div>`;
+      }
+
+      async function renderModalBody() {
+        const p = state.activePlugin;
+        if (!p) return;
+
+        document.querySelectorAll('[data-modal-tab]').forEach((btn) => {
+          btn.classList.toggle('active', btn.getAttribute('data-modal-tab') === state.modalTab);
+        });
+
+        if (state.modalTab === 'overview') {
+          const perms = Array.isArray(p.permissions) ? p.permissions : [];
+          const securityBox = perms.length
+            ? `<div class="callout callout-warn"><strong>⚠ 权限声明：${escapeHtml(perms.map((x) => PERM_LABELS[x] || x).join('、'))}</strong><br>加载前会经过静态风险筛查，但启用第三方插件仍会在本机运行对应 Python 代码；请先切换到「审阅源码」确认无异常后再在控制面板启用。</div>`
+            : `<div class="callout callout-safe"><strong>✓ 纯本地零权限插件</strong><br>该插件不声明联网或本地文件写入权限，已通过加载前静态风险筛查。出于透明原则，你仍可随时切换到「审阅源码」查看完整实现。</div>`;
+
+          const triggersHtml = (p.triggers || []).length
+            ? (p.triggers || []).map((t) => `<span class="trigger-chip">${escapeHtml(t)}</span>`).join(' ')
+            : '<span style="color:var(--text-muted)">通过对话工具调用</span>';
+          const rolesHtml = (p.roles || []).map((r) => `<span class="badge badge-role">${escapeHtml(ROLE_META[r] || r)}</span>`).join(' ');
+          const featuresHtml = (p.features || []).length
+            ? `<ul style="margin-left:18px;font-size:13px;color:var(--text-secondary);display:flex;flex-direction:column;gap:4px;">${(p.features || []).map((f) => `<li>${escapeHtml(f)}</li>`).join('')}</ul>`
+            : '';
+          const deps = p.dependencies && Array.isArray(p.dependencies.python) ? p.dependencies.python : [];
+
+          els.modalBody.innerHTML =
+            securityBox +
+            `<div><div class="section-title">功能说明</div><p style="font-size:13.5px;color:var(--text-secondary);white-space:pre-line;">${escapeHtml(p.full_description || p.description)}</p></div>` +
+            `<div class="info-grid">` +
+              `<div class="info-box"><div class="info-label">运行角色</div><div class="badges-row">${rolesHtml}</div></div>` +
+              `<div class="info-box"><div class="info-label">适用平台 / 依赖</div><div class="info-val">平台：${escapeHtml((p.platforms || ['all']).join(', '))}${deps.length ? ` · Python 依赖：${escapeHtml(deps.join(', '))}` : ' · 无额外 Python 依赖'}</div></div>` +
+              `<div class="info-box"><div class="info-label">触发示例 / 指令</div><div class="triggers-row">${triggersHtml}</div></div>` +
+              `<div class="info-box"><div class="info-label">使用说明</div><div class="info-val">${escapeHtml(p.usage || '启用后在对话中直接输入触发词或让白自动调用插件工具即可。')}</div></div>` +
+            `</div>` +
+            (featuresHtml ? `<div><div class="section-title">特性亮点</div>${featuresHtml}</div>` : '') +
+            (p.changelog ? `<div><div class="section-title">更新日志</div><div class="info-box"><div class="info-val" style="white-space:pre-line;">${escapeHtml(p.changelog)}</div></div></div>` : '') +
+            `<div class="install-steps">` +
+              `<strong>如何在本地 White Salary 安装与启用？</strong>` +
+              `<ol>` +
+                `<li>打开白的控制面板 → 切换到 <strong>「🧩 插件」</strong> 标签页 → 点击 <strong>「🔄 刷新市场」</strong>。</li>` +
+                `<li>找到 <strong>${escapeHtml(p.cn_name)}</strong>（<code>${escapeHtml(p.id)}</code>）并点击 <strong>「安装」</strong>（默认安装为待启用状态）。</li>` +
+                `<li>在页面上方 <strong>「已安装插件」</strong> 区域核对权限后点击 <strong>「启用」</strong>，立即生效无需重启。</li>` +
+              `</ol>` +
+            `</div>`;
+          return;
+        }
+
+        // Source tab
+        const cached = state.sourceCache[p.id];
+        if (!cached) {
+          els.modalBody.innerHTML = `<div class="state-box" style="padding:36px 20px;">正在从 GitHub 拉取 <code>plugins/${escapeHtml(p.id)}/plugin.py</code> 源码...</div>`;
+          try {
+            const resp = await fetch(`/api/plugins?source=${encodeURIComponent(p.id)}`);
+            const data = await resp.json();
+            if (!resp.ok || !data.success) throw new Error(data.error || `HTTP ${resp.status}`);
+            state.sourceCache[p.id] = data.code;
+          } catch (err) {
+            if (state.activePlugin && state.activePlugin.id === p.id && state.modalTab === 'source') {
+              els.modalBody.innerHTML = `<div class="callout callout-warn">源码加载失败：${escapeHtml(err.message)}。你也可以直接点击左下角「GitHub 目录」查看。</div>`;
+            }
+            return;
+          }
+        }
+        if (!state.activePlugin || state.activePlugin.id !== p.id || state.modalTab !== 'source') return;
+        const code = state.sourceCache[p.id] || '';
+        const lineCount = code.split('\n').length;
+        els.modalBody.innerHTML =
+          `<div class="code-toolbar">` +
+            `<span style="font-size:12.5px;color:var(--text-muted);font-family:var(--font-mono);">plugins/${escapeHtml(p.id)}/plugin.py · ${lineCount} 行</span>` +
+            `<button type="button" class="btn btn-secondary btn-sm" id="copy-source-btn">复制源码</button>` +
+          `</div>` +
+          `<pre class="code-view"><code>${escapeHtml(code)}</code></pre>`;
+        const copySrcBtn = document.getElementById('copy-source-btn');
+        if (copySrcBtn) {
+          copySrcBtn.addEventListener('click', () => {
+            navigator.clipboard.writeText(code).then(() => showToast('已复制源码到剪贴板'));
+          });
+        }
+      }
+
+      function openModal(pluginId) {
+        const plugin = state.plugins.find((p) => p.id === pluginId);
+        if (!plugin) return;
+        state.activePlugin = plugin;
+        state.modalTab = 'overview';
+        els.modalEmoji.textContent = categoryEmoji(plugin.category);
+        els.modalTitle.textContent = plugin.cn_name;
+        els.modalSubtitle.textContent = `${plugin.id} · v${plugin.version} · 作者 @${plugin.author} · ${plugin.category}`;
+        els.modalRawLink.href = `${plugin.download_url}/plugin.py`;
+        els.modalGhLink.href = `https://github.com/${REPO}/tree/main/plugins/${encodeURIComponent(plugin.id)}`;
+        els.modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        renderModalBody();
+      }
+
+      function closeModal() {
+        els.modal.classList.remove('open');
+        document.body.style.overflow = '';
+        state.activePlugin = null;
+      }
+
+      async function loadPlugins(forceToast) {
+        els.refreshBtn.disabled = true;
+        els.refreshBtn.textContent = '刷新中...';
+        try {
+          const resp = await fetch('/api/plugins', { cache: 'no-store' });
+          const data = await resp.json();
+          if (!resp.ok || !data.success) throw new Error(data.error || `HTTP ${resp.status}`);
+          state.plugins = Array.isArray(data.plugins) ? data.plugins : [];
+          state.lastUpdated = data.last_updated || '';
+          renderStats();
+          renderCategoryPills();
+          renderGrid();
+          if (forceToast) showToast(`已同步最新索引（共 ${state.plugins.length} 个插件）`);
+        } catch (err) {
+          els.resultMeta.textContent = '加载失败';
+          els.stage.innerHTML =
+            `<div class="state-box">` +
+            `<div class="state-icon">⚠️</div>` +
+            `<div style="font-weight:700;font-size:15px;color:var(--text);margin-bottom:6px;">暂时无法加载插件列表</div>` +
+            `<div style="font-size:13px;margin-bottom:16px;">${escapeHtml(err.message)}</div>` +
+            `<button type="button" class="btn btn-primary btn-sm" id="retry-load-btn">重试加载</button>` +
+            `</div>`;
+          const retryBtn = document.getElementById('retry-load-btn');
+          if (retryBtn) retryBtn.addEventListener('click', () => loadPlugins(true));
+        } finally {
+          els.refreshBtn.disabled = false;
+          els.refreshBtn.textContent = '↻ 刷新列表';
+        }
+      }
+
+      // Event delegation
+      els.catPills.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-cat]');
+        if (!btn) return;
+        state.category = btn.getAttribute('data-cat');
+        renderCategoryPills();
+        renderGrid();
+      });
+
+      els.stage.addEventListener('click', (e) => {
+        const card = e.target.closest('[data-plugin-id]');
+        if (card) openModal(card.getAttribute('data-plugin-id'));
+      });
+      els.stage.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          const card = e.target.closest('[data-plugin-id]');
+          if (card) {
+            e.preventDefault();
+            openModal(card.getAttribute('data-plugin-id'));
+          }
+        }
+      });
+
+      els.search.addEventListener('input', () => {
+        state.search = els.search.value;
+        renderGrid();
+      });
+      els.role.addEventListener('change', () => {
+        state.role = els.role.value;
+        renderGrid();
+      });
+      els.perm.addEventListener('change', () => {
+        state.perm = els.perm.value;
+        renderGrid();
+      });
+      els.sort.addEventListener('change', () => {
+        state.sort = els.sort.value;
+        renderGrid();
+      });
+      els.refreshBtn.addEventListener('click', () => loadPlugins(true));
+
+      document.querySelectorAll('[data-modal-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.modalTab = btn.getAttribute('data-modal-tab');
+          renderModalBody();
+        });
+      });
+
+      els.modalClose.addEventListener('click', closeModal);
+      els.modalDone.addEventListener('click', closeModal);
+      els.modal.addEventListener('click', (e) => {
+        if (e.target === els.modal) closeModal();
+      });
+      els.modalCopyId.addEventListener('click', () => {
+        if (!state.activePlugin) return;
+        navigator.clipboard.writeText(state.activePlugin.id).then(() => {
+          showToast(`已复制插件 ID：${state.activePlugin.id}`);
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && els.modal.classList.contains('open')) {
+          closeModal();
+        } else if (e.key === '/' && document.activeElement !== els.search && !els.modal.classList.contains('open')) {
+          e.preventDefault();
+          els.search.focus();
+        }
+      });
+
+      loadPlugins(false);
+    })();
+  </script>
 </body>
 </html>
