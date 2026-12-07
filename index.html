@@ -3,274 +3,319 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>白 · 插件市场 — 在线浏览</title>
-  <meta name="description" content="White Salary（白）官方社区插件市场：在线浏览插件、查看权限说明与源码，并在本地控制面板一键安装。">
+  <title>White Salary 插件市场 — 在线浏览</title>
+  <meta name="description" content="White Salary 官方开源插件市场：在线浏览社区插件、查验权限与源码，并在本地控制面板一键安装。">
   <style>
     :root {
-      --bg: #f6f8fc;
-      --bg-subtle: #eef2f8;
-      --surface: #ffffff;
-      --surface-elevated: rgba(255, 255, 255, 0.86);
-      --border: #e2e8f0;
-      --border-strong: #cbd5e1;
-      --text: #0f172a;
-      --text-secondary: #475569;
-      --text-muted: #64748b;
-      --accent: #4f46e5;
-      --accent-hover: #4338ca;
-      --accent-soft: #eef2ff;
-      --accent-border: #c7d2fe;
-      --cyan: #0891b2;
-      --green: #059669;
+      --bg-gradient: linear-gradient(180deg, #fdf4ff 0%, #faf5ff 32%, #f5f3ff 66%, #ede9fe 100%);
+      --hero-gradient: linear-gradient(135deg, #9333ea 0%, #c026d3 38%, #ec4899 76%, #f472b6 100%);
+      --btn-gradient: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+      --btn-gradient-hover: linear-gradient(135deg, #9333ea 0%, #db2777 100%);
+      --surface: rgba(255, 255, 255, 0.94);
+      --surface-solid: #ffffff;
+      --surface-subtle: #faf5ff;
+      --border: #eadcff;
+      --border-strong: #d8b4fe;
+      --text: #1f1633;
+      --text-secondary: #5b4b75;
+      --text-muted: #84749e;
+      --accent: #9333ea;
+      --accent-pink: #ec4899;
+      --accent-soft: #f5ebff;
+      --accent-border: #e9d5ff;
+      --green: #047857;
       --green-soft: #ecfdf5;
       --green-border: #a7f3d0;
       --amber: #b45309;
       --amber-soft: #fffbeb;
       --amber-border: #fde68a;
-      --red: #dc2626;
-      --red-soft: #fef2f2;
-      --code-bg: #0f172a;
-      --code-text: #e2e8f0;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.07);
-      --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.14);
-      --radius-sm: 8px;
-      --radius-md: 14px;
-      --radius-lg: 20px;
+      --code-bg: #161026;
+      --code-text: #ede9fe;
+      --shadow-sm: 0 3px 12px rgba(147, 51, 234, 0.06);
+      --shadow-md: 0 12px 30px rgba(147, 51, 234, 0.12);
+      --shadow-lg: 0 24px 60px rgba(31, 22, 51, 0.24);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Cascadia Code", monospace;
     }
 
     [data-theme="dark"] {
-      --bg: #0b1120;
-      --bg-subtle: #111827;
-      --surface: #131c31;
-      --surface-elevated: rgba(19, 28, 49, 0.86);
-      --border: #23304c;
-      --border-strong: #33456b;
-      --text: #f1f5f9;
-      --text-secondary: #cbd5e1;
-      --text-muted: #94a3b8;
-      --accent: #818cf8;
-      --accent-hover: #a5b4fc;
-      --accent-soft: rgba(99, 102, 241, 0.16);
-      --accent-border: rgba(129, 140, 248, 0.35);
-      --cyan: #22d3ee;
+      --bg-gradient: linear-gradient(180deg, #130b20 0%, #170f28 45%, #1d1231 100%);
+      --hero-gradient: linear-gradient(135deg, #6b21a8 0%, #9d174d 55%, #be185d 100%);
+      --btn-gradient: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+      --btn-gradient-hover: linear-gradient(135deg, #c084fc 0%, #f472b6 100%);
+      --surface: rgba(29, 20, 48, 0.90);
+      --surface-solid: #1d1430;
+      --surface-subtle: #261b3e;
+      --border: #3a2a5c;
+      --border-strong: #533d82;
+      --text: #f8f5ff;
+      --text-secondary: #d8cceb;
+      --text-muted: #a695c4;
+      --accent: #c084fc;
+      --accent-pink: #f472b6;
+      --accent-soft: rgba(168, 85, 247, 0.18);
+      --accent-border: rgba(192, 132, 252, 0.36);
       --green: #34d399;
       --green-soft: rgba(16, 185, 129, 0.14);
-      --green-border: rgba(52, 211, 153, 0.3);
+      --green-border: rgba(52, 211, 153, 0.30);
       --amber: #fbbf24;
-      --amber-soft: rgba(245, 158, 11, 0.14);
-      --amber-border: rgba(251, 191, 36, 0.3);
-      --red: #f87171;
-      --red-soft: rgba(239, 68, 68, 0.14);
-      --code-bg: #070c17;
-      --code-text: #e2e8f0;
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
-      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.35);
-      --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.55);
+      --amber-soft: rgba(245, 158, 11, 0.15);
+      --amber-border: rgba(251, 191, 36, 0.32);
+      --code-bg: #0f0a1b;
+      --code-text: #f3e8ff;
+      --shadow-sm: 0 3px 14px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.42);
+      --shadow-lg: 0 28px 64px rgba(0, 0, 0, 0.62);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: var(--font-sans);
-      background:
-        radial-gradient(900px 420px at 12% -6%, rgba(79, 70, 229, 0.10), transparent 60%),
-        radial-gradient(760px 380px at 90% 0%, rgba(8, 145, 178, 0.09), transparent 58%),
-        var(--bg);
+      background: var(--bg-gradient);
       color: var(--text);
       min-height: 100vh;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Ambient floating pastel orbs for background depth */
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: -1;
+      filter: blur(72px);
+      opacity: 0.48;
+    }
+    body::before {
+      width: 460px;
+      height: 460px;
+      top: 180px;
+      left: -140px;
+      background: radial-gradient(circle, rgba(216, 180, 254, 0.72), transparent 70%);
+    }
+    body::after {
+      width: 440px;
+      height: 440px;
+      bottom: -80px;
+      right: -120px;
+      background: radial-gradient(circle, rgba(249, 168, 212, 0.68), transparent 70%);
+    }
+    [data-theme="dark"] body::before {
+      background: radial-gradient(circle, rgba(147, 51, 234, 0.32), transparent 70%);
+    }
+    [data-theme="dark"] body::after {
+      background: radial-gradient(circle, rgba(236, 72, 153, 0.26), transparent 70%);
     }
 
     a { color: inherit; text-decoration: none; }
     button, input, select { font-family: inherit; }
 
-    /* Top Bar */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: var(--surface-elevated);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
+    .svg-ic {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
     }
+    .svg-ic-lg { width: 20px; height: 20px; }
+    .svg-ic-sm { width: 13px; height: 13px; }
+
+    /* Hero Gradient Header Banner (restoring original purple-pink visual identity) */
+    .hero-banner {
+      background: var(--hero-gradient);
+      color: #ffffff;
+      position: relative;
+      overflow: hidden;
+      padding-bottom: 56px;
+    }
+    .hero-banner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px),
+        radial-gradient(620px 320px at 86% -10%, rgba(255, 255, 255, 0.24), transparent 65%),
+        radial-gradient(500px 280px at 8% 110%, rgba(244, 114, 182, 0.32), transparent 65%);
+      background-size: 26px 26px, 100% 100%, 100% 100%;
+      pointer-events: none;
+    }
+    .hero-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      pointer-events: none;
+    }
+    .hero-ring-1 { width: 340px; height: 340px; right: -80px; top: -120px; }
+    .hero-ring-2 { width: 220px; height: 220px; right: 70px; top: -60px; background: rgba(255, 255, 255, 0.05); }
+    .hero-ring-3 { width: 260px; height: 260px; left: -90px; bottom: -130px; }
+
     .topbar-inner {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 12px 20px;
+      padding: 16px 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
       flex-wrap: wrap;
+      position: relative;
+      z-index: 2;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 16px;
+      gap: 11px;
+      font-weight: 800;
+      font-size: 17px;
       letter-spacing: -0.01em;
     }
     .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #4f46e5, #0891b2);
-      color: #fff;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      backdrop-filter: blur(10px);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 16px;
-      font-weight: 800;
-      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(88, 28, 135, 0.22);
     }
     .brand-tag {
       font-size: 11px;
       font-weight: 600;
-      padding: 2px 7px;
+      padding: 2px 9px;
       border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid var(--accent-border);
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
     }
     .nav {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       flex-wrap: wrap;
     }
     .nav-link {
-      padding: 7px 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
       border-radius: 10px;
       font-size: 13px;
-      font-weight: 500;
-      color: var(--text-secondary);
-      transition: background 0.15s ease, color 0.15s ease;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.90);
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid transparent;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
     }
     .nav-link:hover {
-      background: var(--bg-subtle);
-      color: var(--text);
+      background: rgba(255, 255, 255, 0.22);
+      transform: translateY(-1px);
     }
     .nav-link.active {
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-weight: 600;
+      background: rgba(255, 255, 255, 0.26);
+      border-color: rgba(255, 255, 255, 0.42);
+      color: #ffffff;
     }
     .icon-btn {
       width: 36px;
       height: 36px;
       border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-secondary);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 15px;
-      transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+      transition: background 0.15s ease, transform 0.15s ease;
     }
-    .icon-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
+    .icon-btn:hover { background: rgba(255, 255, 255, 0.28); }
 
-    /* Container */
-    .container {
+    .hero-content {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 28px 20px 64px;
-    }
-
-    /* Hero */
-    .hero {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 28px 28px 24px;
-      box-shadow: var(--shadow-md);
-      margin-bottom: 22px;
-      position: relative;
-      overflow: hidden;
-    }
-    .hero::before {
-      content: "";
-      position: absolute;
-      inset: 0 0 auto 0;
-      height: 3px;
-      background: linear-gradient(90deg, #4f46e5, #0891b2, #38bdf8);
-    }
-    .hero-top {
+      padding: 26px 22px 10px;
       display: flex;
-      align-items: flex-start;
+      align-items: flex-end;
       justify-content: space-between;
-      gap: 20px;
+      gap: 24px;
       flex-wrap: wrap;
-      margin-bottom: 18px;
+      position: relative;
+      z-index: 2;
     }
     .hero-title {
-      font-size: 26px;
+      font-size: 28px;
       font-weight: 800;
       letter-spacing: -0.02em;
       margin-bottom: 6px;
     }
     .hero-desc {
-      color: var(--text-secondary);
+      color: rgba(255, 255, 255, 0.90);
       font-size: 14px;
       max-width: 620px;
     }
-    .hero-actions {
+    .hero-stats {
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
     }
-    .btn {
+    .stat-glass {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 9px 16px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: all 0.15s ease;
+      gap: 8px;
+      padding: 10px 15px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.20);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(12px);
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.92);
     }
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.24);
-    }
-    .btn-primary:hover {
-      background: var(--accent-hover);
-      transform: translateY(-1px);
-    }
-    .btn-secondary {
-      background: var(--surface);
-      color: var(--text);
-      border-color: var(--border);
-    }
-    .btn-secondary:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-    .btn-sm {
-      padding: 6px 12px;
-      font-size: 12px;
-      border-radius: 8px;
+    .stat-glass strong {
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
     }
 
-    /* Search + Stats Row */
-    .hero-bar {
+    /* Main Container floating over hero */
+    .container {
+      max-width: 1200px;
+      margin: -34px auto 0;
+      padding: 0 22px 64px;
+      position: relative;
+      z-index: 5;
+    }
+
+    /* Search & Action Control Card */
+    .control-bar {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .search-row {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
     }
     .search-wrap {
@@ -279,19 +324,19 @@
     }
     .search-icon {
       position: absolute;
-      left: 14px;
+      left: 15px;
       top: 50%;
       transform: translateY(-50%);
-      color: var(--text-muted);
-      font-size: 14px;
+      color: var(--accent);
+      display: inline-flex;
       pointer-events: none;
     }
     .search-input {
       width: 100%;
-      padding: 11px 44px 11px 40px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--bg);
+      padding: 12px 44px 12px 44px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-solid);
       color: var(--text);
       font-size: 14px;
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
@@ -299,51 +344,58 @@
     .search-input:focus {
       outline: none;
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-soft);
-      background: var(--surface);
+      box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.14);
     }
+    .search-input::placeholder { color: var(--text-muted); }
     .search-kbd {
       position: absolute;
-      right: 12px;
+      right: 13px;
       top: 50%;
       transform: translateY(-50%);
       font-size: 11px;
       font-family: var(--font-mono);
       color: var(--text-muted);
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: var(--surface-subtle);
       border-radius: 6px;
       padding: 1px 6px;
     }
-    .stats-strip {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .stat-pill {
+
+    .btn {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
-      padding: 7px 12px;
-      border-radius: 10px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      font-size: 12px;
-      color: var(--text-secondary);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.16s ease;
     }
-    .stat-pill strong {
+    .btn-primary {
+      background: var(--btn-gradient);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(168, 85, 247, 0.30);
+    }
+    .btn-primary:hover {
+      background: var(--btn-gradient-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgba(168, 85, 247, 0.40);
+    }
+    .btn-secondary {
+      background: var(--surface-solid);
       color: var(--text);
-      font-weight: 700;
+      border-color: var(--border);
     }
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .btn-sm { padding: 7px 12px; font-size: 12px; border-radius: 9px; }
 
-    /* Filter Toolbar */
-    .filter-section {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
+    /* Category Pills + Sub-filters */
     .cat-pills {
       display: flex;
       align-items: center;
@@ -354,42 +406,44 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 7px 13px;
+      padding: 7px 14px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: var(--surface-subtle);
       color: var(--text-secondary);
       font-size: 13px;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: all 0.16s ease;
     }
     .pill:hover {
-      border-color: var(--accent-border);
+      border-color: var(--border-strong);
       color: var(--accent);
+      background: var(--accent-soft);
     }
     .pill.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
+      background: var(--btn-gradient);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(168, 85, 247, 0.30);
     }
     .pill-count {
       font-size: 11px;
-      opacity: 0.78;
-      padding: 0 5px;
+      padding: 0 6px;
       border-radius: 999px;
-      background: rgba(148, 163, 184, 0.18);
+      background: rgba(147, 51, 234, 0.10);
+      color: inherit;
     }
-    .pill.active .pill-count {
-      background: rgba(255, 255, 255, 0.22);
-      opacity: 1;
-    }
+    .pill.active .pill-count { background: rgba(255, 255, 255, 0.24); }
+
     .sub-filters {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
     }
     .sub-filters-left {
       display: flex;
@@ -401,37 +455,30 @@
       padding: 7px 12px;
       border-radius: 10px;
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: var(--surface-solid);
       color: var(--text);
       font-size: 13px;
       cursor: pointer;
     }
-    .select-control:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-    .result-meta {
-      font-size: 13px;
-      color: var(--text-muted);
-    }
+    .select-control:focus { outline: none; border-color: var(--accent); }
+    .result-meta { font-size: 13px; color: var(--text-muted); font-weight: 500; }
 
     /* Plugin Grid */
     .grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
+      gap: 18px;
     }
-    @media (max-width: 980px) {
-      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
+    @media (max-width: 980px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 640px) {
       .grid { grid-template-columns: 1fr; }
-      .hero { padding: 20px 18px; }
       .hero-title { font-size: 22px; }
+      .container { padding: 0 14px 48px; }
     }
 
     .card {
       background: var(--surface);
+      backdrop-filter: blur(10px);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       padding: 18px;
@@ -440,13 +487,25 @@
       gap: 12px;
       box-shadow: var(--shadow-sm);
       cursor: pointer;
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: var(--btn-gradient);
+      opacity: 0;
+      transition: opacity 0.2s ease;
     }
     .card:hover {
-      transform: translateY(-3px);
-      border-color: var(--accent-border);
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
       box-shadow: var(--shadow-md);
     }
+    .card:hover::before { opacity: 1; }
     .card-head {
       display: flex;
       align-items: flex-start;
@@ -456,20 +515,20 @@
     .card-title-wrap {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       min-width: 0;
     }
-    .card-emoji {
-      width: 40px;
-      height: 40px;
+    .card-icon {
+      width: 42px;
+      height: 42px;
       flex-shrink: 0;
-      border-radius: 11px;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.14), rgba(236, 72, 153, 0.14));
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 20px;
     }
     .card-name {
       font-size: 16px;
@@ -481,18 +540,18 @@
     }
     .card-id {
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 11.5px;
       color: var(--text-muted);
     }
     .version-tag {
       font-family: var(--font-mono);
       font-size: 11px;
       font-weight: 600;
-      padding: 2px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
-      background: var(--bg-subtle);
-      color: var(--text-secondary);
-      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
       white-space: nowrap;
     }
     .card-desc {
@@ -513,9 +572,9 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 3px 8px;
-      border-radius: 7px;
-      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-size: 11.5px;
       font-weight: 600;
       border: 1px solid transparent;
     }
@@ -525,7 +584,7 @@
       border-color: var(--accent-border);
     }
     .badge-role {
-      background: var(--bg-subtle);
+      background: var(--surface-subtle);
       color: var(--text-secondary);
       border-color: var(--border);
     }
@@ -547,15 +606,15 @@
     .trigger-chip {
       font-size: 11px;
       font-family: var(--font-mono);
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 6px;
-      background: var(--bg);
+      background: var(--surface-subtle);
       color: var(--text-muted);
       border: 1px solid var(--border);
     }
     .card-foot {
       margin-top: auto;
-      padding-top: 10px;
+      padding-top: 11px;
       border-top: 1px solid var(--border);
       display: flex;
       align-items: center;
@@ -570,37 +629,56 @@
       gap: 10px;
       min-width: 0;
     }
+    .meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
     .card-author {
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       max-width: 110px;
     }
+    .card-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--accent);
+      font-weight: 600;
+    }
 
     /* Empty & Loading */
     .state-box {
       background: var(--surface);
-      border: 1px dashed var(--border-strong);
+      border: 1.5px dashed var(--border-strong);
       border-radius: var(--radius-lg);
       padding: 56px 24px;
       text-align: center;
       color: var(--text-secondary);
     }
-    .state-icon {
-      font-size: 36px;
-      margin-bottom: 10px;
+    .state-icon-wrap {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 12px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
     .skeleton-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
+      gap: 18px;
     }
     @media (max-width: 980px) { .skeleton-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 640px) { .skeleton-grid { grid-template-columns: 1fr; } }
     .skeleton-card {
-      height: 210px;
+      height: 215px;
       border-radius: var(--radius-md);
-      background: linear-gradient(90deg, var(--surface) 25%, var(--bg-subtle) 50%, var(--surface) 75%);
+      background: linear-gradient(90deg, var(--surface-solid) 25%, var(--surface-subtle) 50%, var(--surface-solid) 75%);
       background-size: 200% 100%;
       border: 1px solid var(--border);
       animation: shimmer 1.4s infinite linear;
@@ -615,8 +693,8 @@
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(15, 23, 42, 0.56);
-      backdrop-filter: blur(6px);
+      background: rgba(24, 14, 42, 0.56);
+      backdrop-filter: blur(8px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -625,9 +703,9 @@
     .modal-backdrop.open { display: flex; }
     .modal {
       width: 100%;
-      max-width: 820px;
+      max-width: 840px;
       max-height: 90vh;
-      background: var(--surface);
+      background: var(--surface-solid);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-lg);
@@ -637,22 +715,38 @@
     }
     .modal-header {
       padding: 20px 24px 16px;
-      border-bottom: 1px solid var(--border);
+      background: var(--hero-gradient);
+      color: #ffffff;
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
       gap: 16px;
     }
+    .modal-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
     .modal-tabs {
       display: flex;
-      gap: 6px;
+      gap: 8px;
       padding: 10px 24px;
-      background: var(--bg-subtle);
+      background: var(--surface-subtle);
       border-bottom: 1px solid var(--border);
     }
     .modal-tab {
-      padding: 6px 14px;
-      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 10px;
       border: 1px solid transparent;
       background: transparent;
       color: var(--text-secondary);
@@ -661,7 +755,7 @@
       cursor: pointer;
     }
     .modal-tab.active {
-      background: var(--surface);
+      background: var(--surface-solid);
       color: var(--accent);
       border-color: var(--border);
       box-shadow: var(--shadow-sm);
@@ -674,11 +768,14 @@
       gap: 16px;
     }
     .callout {
-      padding: 12px 14px;
+      padding: 12px 15px;
       border-radius: 12px;
       font-size: 13px;
       line-height: 1.55;
       border: 1px solid var(--border);
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
     }
     .callout-safe {
       background: var(--green-soft);
@@ -699,15 +796,14 @@
     .info-box {
       padding: 12px 14px;
       border-radius: 12px;
-      background: var(--bg);
+      background: var(--surface-subtle);
       border: 1px solid var(--border);
     }
     .info-label {
       font-size: 11px;
-      font-weight: 600;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.03em;
       margin-bottom: 6px;
     }
     .info-val {
@@ -716,7 +812,7 @@
       word-break: break-word;
     }
     .section-title {
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 700;
       color: var(--text);
       margin-bottom: 6px;
@@ -740,10 +836,10 @@
       overflow-x: auto;
       max-height: 440px;
       white-space: pre;
-      border: 1px solid rgba(148, 163, 184, 0.16);
+      border: 1px solid rgba(192, 132, 252, 0.22);
     }
     .install-steps {
-      background: var(--bg);
+      background: var(--surface-subtle);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 14px 16px;
@@ -765,14 +861,13 @@
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
-      background: var(--bg-subtle);
+      background: var(--surface-subtle);
     }
 
-    /* Footer */
     .footer {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 20px;
+      padding: 20px 22px 32px;
       border-top: 1px solid var(--border);
       display: flex;
       align-items: center;
@@ -782,23 +877,18 @@
       font-size: 12.5px;
       color: var(--text-muted);
     }
-    .footer-links {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
+    .footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
     .footer-links a:hover { color: var(--accent); }
 
-    /* Toast */
     .toast {
       position: fixed;
       right: 20px;
       bottom: 20px;
       z-index: 80;
       padding: 10px 16px;
-      border-radius: 10px;
-      background: var(--text);
-      color: var(--bg);
+      border-radius: 12px;
+      background: #1f1633;
+      color: #ffffff;
       font-size: 13px;
       font-weight: 500;
       box-shadow: var(--shadow-md);
@@ -811,66 +901,107 @@
   </style>
 </head>
 <body>
-  <header class="topbar">
+  <header class="hero-banner">
+    <div class="hero-ring hero-ring-1"></div>
+    <div class="hero-ring hero-ring-2"></div>
+    <div class="hero-ring hero-ring-3"></div>
+
     <div class="topbar-inner">
       <a href="/" class="brand">
-        <span class="brand-mark">白</span>
-        <span>白 · 插件市场</span>
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/>
+          </svg>
+        </span>
+        <span>White Salary 插件市场</span>
         <span class="brand-tag">Schema v2</span>
       </a>
       <nav class="nav" aria-label="主导航">
-        <a class="nav-link active" href="https://whitesalary-plugins-view.vercel.app">在线浏览</a>
-        <a class="nav-link" href="https://whitesalary-plugins-web.vercel.app">提交与开发者中心</a>
-        <a class="nav-link" href="https://github.com/VBHC-UHY/whitesalary-plugins" target="_blank" rel="noopener">数据总仓 ↗</a>
-        <a class="nav-link" href="https://github.com/VBHC-UHY/white-salary" target="_blank" rel="noopener">White Salary ↗</a>
-        <button id="theme-toggle" class="icon-btn" type="button" title="切换浅色/深色主题" aria-label="切换主题">🌙</button>
+        <a class="nav-link active" href="https://whitesalary-plugins-view.vercel.app">
+          <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+          <span>在线浏览</span>
+        </a>
+        <a class="nav-link" href="https://whitesalary-plugins-web.vercel.app">
+          <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span>提交与开发者中心</span>
+        </a>
+        <a class="nav-link" href="https://github.com/VBHC-UHY/whitesalary-plugins" target="_blank" rel="noopener">
+          <span>数据总仓</span>
+          <svg class="svg-ic svg-ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+        <a class="nav-link" href="https://github.com/VBHC-UHY/white-salary" target="_blank" rel="noopener">
+          <span>White Salary</span>
+          <svg class="svg-ic svg-ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+        <button id="theme-toggle" class="icon-btn" type="button" title="切换浅色/深色主题" aria-label="切换主题"></button>
       </nav>
+    </div>
+
+    <div class="hero-content">
+      <div>
+        <h1 class="hero-title">探索 White Salary 社区插件生态</h1>
+        <p class="hero-desc">所有插件均遵循新版 <code>Plugin</code> 基类规范与加载前静态筛查。你可以在线查看权限说明与完整源码，再于 White Salary 本地控制面板一键刷新安装。</p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-glass">
+          <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+          <strong id="stat-total">--</strong>
+          <span>插件</span>
+        </div>
+        <div class="stat-glass">
+          <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          <strong id="stat-cats">--</strong>
+          <span>分类</span>
+        </div>
+        <div class="stat-glass">
+          <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <strong id="stat-downloads">--</strong>
+          <span>下载</span>
+        </div>
+        <div class="stat-glass">
+          <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <strong id="stat-updated">--</strong>
+          <span>更新</span>
+        </div>
+      </div>
     </div>
   </header>
 
   <main class="container">
-    <section class="hero">
-      <div class="hero-top">
-        <div>
-          <h1 class="hero-title">探索白的社区插件生态</h1>
-          <p class="hero-desc">所有插件均基于新版 <code>Plugin</code> 基类规范与加载前静态筛查。你可以先在线审阅权限与源码，再在 White Salary 控制面板中一键刷新安装。</p>
-        </div>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="https://whitesalary-plugins-web.vercel.app">＋ 提交新插件</a>
-          <button id="refresh-btn" class="btn btn-secondary" type="button">↻ 刷新列表</button>
-        </div>
-      </div>
-
-      <div class="hero-bar">
+    <section class="control-bar" aria-label="搜索与筛选">
+      <div class="search-row">
         <div class="search-wrap">
-          <span class="search-icon">🔍</span>
+          <span class="search-icon" aria-hidden="true">
+            <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </span>
           <input id="search-input" class="search-input" type="search" placeholder="搜索插件名称、ID、关键词、触发词或作者..." autocomplete="off">
           <span class="search-kbd">/</span>
         </div>
-        <div class="stats-strip" id="stats-strip">
-          <span class="stat-pill">插件 <strong id="stat-total">--</strong></span>
-          <span class="stat-pill">分类 <strong id="stat-cats">--</strong></span>
-          <span class="stat-pill">累计下载 <strong id="stat-downloads">--</strong></span>
-          <span class="stat-pill">更新于 <strong id="stat-updated">--</strong></span>
-        </div>
+        <a class="btn btn-primary" href="https://whitesalary-plugins-web.vercel.app">
+          <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span>提交新插件</span>
+        </a>
+        <button id="refresh-btn" class="btn btn-secondary" type="button">
+          <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+          <span>刷新列表</span>
+        </button>
       </div>
-    </section>
 
-    <section class="filter-section" aria-label="筛选栏">
       <div class="cat-pills" id="category-pills"></div>
+
       <div class="sub-filters">
         <div class="sub-filters-left">
-          <select id="role-filter" class="select-control" aria-label="按角色筛选">
+          <select id="role-filter" class="select-control" aria-label="按运行角色筛选">
             <option value="">全部运行角色</option>
-            <option value="tool_provider">🔧 提供工具 (tool_provider)</option>
-            <option value="interceptor">⚡ 消息拦截 (interceptor)</option>
-            <option value="rewriter">✏️ 改写回复 (rewriter)</option>
-            <option value="observer">👁️ 只观察 (observer)</option>
+            <option value="tool_provider">提供工具 (tool_provider)</option>
+            <option value="interceptor">消息拦截 (interceptor)</option>
+            <option value="rewriter">改写回复 (rewriter)</option>
+            <option value="observer">只观察 (observer)</option>
           </select>
           <select id="perm-filter" class="select-control" aria-label="按权限筛选">
             <option value="">全部权限要求</option>
-            <option value="zero">✓ 仅看零权限（纯本地）</option>
-            <option value="need">⚠ 需要额外权限</option>
+            <option value="zero">仅看零权限（纯本地）</option>
+            <option value="need">需要额外权限</option>
           </select>
           <select id="sort-select" class="select-control" aria-label="排序方式">
             <option value="name">默认排序（名称）</option>
@@ -896,12 +1027,12 @@
   </main>
 
   <footer class="footer">
-    <div>White Salary（白）开源插件市场 · 所有插件遵循 MIT 协议与加载前静态筛查</div>
+    <div>White Salary 开源插件市场 · MIT 协议 · 加载前静态安全筛查</div>
     <div class="footer-links">
       <a href="https://whitesalary-plugins-web.vercel.app">在线提交与开发者中心</a>
       <a href="https://github.com/VBHC-UHY/whitesalary-plugins" target="_blank" rel="noopener">插件数据总仓</a>
       <a href="https://github.com/VBHC-UHY/whitesalary-plugins/pulls" target="_blank" rel="noopener">Pull Requests</a>
-      <a href="https://github.com/VBHC-UHY/white-salary" target="_blank" rel="noopener">主仓库</a>
+      <a href="https://github.com/VBHC-UHY/white-salary" target="_blank" rel="noopener">White Salary 主仓库</a>
     </div>
   </footer>
 
@@ -910,24 +1041,41 @@
     <div class="modal">
       <div class="modal-header">
         <div class="card-title-wrap">
-          <div id="modal-emoji" class="card-emoji">📦</div>
+          <div id="modal-icon" class="modal-icon-box"></div>
           <div>
             <h2 id="modal-title" style="font-size:19px;font-weight:800;line-height:1.3;"></h2>
-            <div id="modal-subtitle" style="font-size:12.5px;color:var(--text-muted);margin-top:2px;"></div>
+            <div id="modal-subtitle" style="font-size:12.5px;color:rgba(255,255,255,0.88);margin-top:2px;"></div>
           </div>
         </div>
-        <button id="modal-close" class="icon-btn" type="button" aria-label="关闭详情">✕</button>
+        <button id="modal-close" class="icon-btn" type="button" aria-label="关闭详情">
+          <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
       </div>
       <div class="modal-tabs">
-        <button class="modal-tab active" type="button" data-modal-tab="overview">📋 详情与用法</button>
-        <button class="modal-tab" type="button" data-modal-tab="source">📄 审阅源码 (plugin.py)</button>
+        <button class="modal-tab active" type="button" data-modal-tab="overview">
+          <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>详情与用法</span>
+        </button>
+        <button class="modal-tab" type="button" data-modal-tab="source">
+          <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          <span>审阅源码 (plugin.py)</span>
+        </button>
       </div>
       <div id="modal-body" class="modal-body"></div>
       <div class="modal-footer">
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button id="modal-copy-id" class="btn btn-secondary btn-sm" type="button">复制插件 ID</button>
-          <a id="modal-raw-link" class="btn btn-secondary btn-sm" href="#" target="_blank" rel="noopener">下载 plugin.py</a>
-          <a id="modal-gh-link" class="btn btn-secondary btn-sm" href="#" target="_blank" rel="noopener">GitHub 目录 ↗</a>
+          <button id="modal-copy-id" class="btn btn-secondary btn-sm" type="button">
+            <svg class="svg-ic svg-ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span>复制插件 ID</span>
+          </button>
+          <a id="modal-raw-link" class="btn btn-secondary btn-sm" href="#" target="_blank" rel="noopener">
+            <svg class="svg-ic svg-ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>下载 plugin.py</span>
+          </a>
+          <a id="modal-gh-link" class="btn btn-secondary btn-sm" href="#" target="_blank" rel="noopener">
+            <span>GitHub 目录</span>
+            <svg class="svg-ic svg-ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
         </div>
         <button id="modal-done" class="btn btn-primary btn-sm" type="button">关闭</button>
       </div>
@@ -941,26 +1089,61 @@
       'use strict';
 
       const REPO = 'VBHC-UHY/whitesalary-plugins';
+
+      const SVG_PATHS = {
+        grid: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>',
+        wrench: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+        gamepad: '<line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><rect x="2" y="6" width="20" height="12" rx="4"/>',
+        chat: '<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>',
+        cloudSun: '<path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/>',
+        globe: '<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+        news: '<path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/>',
+        cpu: '<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3"/><path d="M15 1v3"/><path d="M9 20v3"/><path d="M15 20v3"/><path d="M20 9h3"/><path d="M20 14h3"/><path d="M1 9h3"/><path d="M1 14h3"/>',
+        music: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+        image: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>',
+        zap: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+        shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+        shieldCheck: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
+        alert: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
+        pkg: '<path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>',
+        star: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+        download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
+        arrowRight: '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>',
+        search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+        eye: '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>',
+        edit: '<path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>',
+        sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
+        moon: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>',
+        copy: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+      };
+
+      function iconSvg(name, cls = 'svg-ic') {
+        const inner = SVG_PATHS[name] || SVG_PATHS.pkg;
+        return `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
+      }
+
       const CATEGORY_META = {
-        '实用工具': { emoji: '🔧', order: 1 },
-        '娱乐游戏': { emoji: '🎮', order: 2 },
-        '社交互动': { emoji: '💬', order: 3 },
-        '天气日历': { emoji: '☀️', order: 4 },
-        '翻译语言': { emoji: '🌐', order: 5 },
-        '新闻资讯': { emoji: '📰', order: 6 },
-        'AI增强': { emoji: '🤖', order: 7 },
-        '音乐音频': { emoji: '🎵', order: 8 },
-        '图片处理': { emoji: '🖼️', order: 9 },
-        '自动化': { emoji: '⚡', order: 10 },
-        '群管理': { emoji: '🛡️', order: 11 },
-        '其他': { emoji: '📦', order: 99 },
+        '实用工具': { icon: 'wrench', order: 1 },
+        '娱乐游戏': { icon: 'gamepad', order: 2 },
+        '社交互动': { icon: 'chat', order: 3 },
+        '天气日历': { icon: 'cloudSun', order: 4 },
+        '翻译语言': { icon: 'globe', order: 5 },
+        '新闻资讯': { icon: 'news', order: 6 },
+        'AI增强': { icon: 'cpu', order: 7 },
+        '音乐音频': { icon: 'music', order: 8 },
+        '图片处理': { icon: 'image', order: 9 },
+        '自动化': { icon: 'zap', order: 10 },
+        '群管理': { icon: 'shield', order: 11 },
+        '其他': { icon: 'pkg', order: 99 },
       };
+
       const ROLE_META = {
-        tool_provider: '🔧 提供工具',
-        interceptor: '⚡ 消息拦截',
-        rewriter: '✏️ 改写回复',
-        observer: '👁️ 只观察',
+        tool_provider: { label: '提供工具', icon: 'wrench' },
+        interceptor: { label: '消息拦截', icon: 'zap' },
+        rewriter: { label: '改写回复', icon: 'edit' },
+        observer: { label: '只观察', icon: 'eye' },
       };
+
       const PERM_LABELS = {
         network: '网络请求 (network)',
         filesystem: '本地文件 (filesystem)',
@@ -997,7 +1180,7 @@
         refreshBtn: document.getElementById('refresh-btn'),
         themeBtn: document.getElementById('theme-toggle'),
         modal: document.getElementById('detail-modal'),
-        modalEmoji: document.getElementById('modal-emoji'),
+        modalIcon: document.getElementById('modal-icon'),
         modalTitle: document.getElementById('modal-title'),
         modalSubtitle: document.getElementById('modal-subtitle'),
         modalBody: document.getElementById('modal-body'),
@@ -1025,21 +1208,21 @@
         showToast._timer = setTimeout(() => els.toast.classList.remove('show'), 2200);
       }
 
-      function categoryEmoji(cat) {
-        return (CATEGORY_META[cat] && CATEGORY_META[cat].emoji) || '📦';
+      function categoryIcon(cat, cls = 'svg-ic') {
+        const key = (CATEGORY_META[cat] && CATEGORY_META[cat].icon) || 'pkg';
+        return iconSvg(key, cls);
       }
 
-      // Theme initialization
+      // Theme toggle (default light lavender-pink matching original identity)
       function applyTheme(theme) {
         document.documentElement.setAttribute('data-theme', theme);
-        els.themeBtn.textContent = theme === 'dark' ? '☀️' : '🌙';
+        els.themeBtn.innerHTML = iconSvg(theme === 'dark' ? 'sun' : 'moon', 'svg-ic');
         try { localStorage.setItem('ws_market_theme', theme); } catch (_) {}
       }
       const savedTheme = (() => {
         try { return localStorage.getItem('ws_market_theme'); } catch (_) { return null; }
       })();
-      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      applyTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
+      applyTheme(savedTheme || 'light');
       els.themeBtn.addEventListener('click', () => {
         const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
         applyTheme(next);
@@ -1051,7 +1234,7 @@
         els.statTotal.textContent = String(state.plugins.length);
         els.statCats.textContent = String(cats.size);
         els.statDownloads.textContent = downloads.toLocaleString('zh-CN');
-        els.statUpdated.textContent = state.lastUpdated || '刚刚';
+        els.statUpdated.textContent = state.lastUpdated || '最新';
       }
 
       function renderCategoryPills() {
@@ -1065,13 +1248,17 @@
           const ob = (CATEGORY_META[b] && CATEGORY_META[b].order) || 50;
           return oa - ob || a.localeCompare(b, 'zh-CN');
         });
-        const items = [{ name: '全部', emoji: '✨', count: state.plugins.length }].concat(
-          sortedCats.map((name) => ({ name, emoji: categoryEmoji(name), count: counts.get(name) }))
+        const items = [{ name: '全部', icon: 'grid', count: state.plugins.length }].concat(
+          sortedCats.map((name) => ({
+            name,
+            icon: (CATEGORY_META[name] && CATEGORY_META[name].icon) || 'pkg',
+            count: counts.get(name),
+          }))
         );
         els.catPills.innerHTML = items.map((item) => {
           const active = state.category === item.name ? ' active' : '';
           return `<button type="button" class="pill${active}" data-cat="${escapeHtml(item.name)}">` +
-            `<span>${escapeHtml(item.emoji)}</span>` +
+            iconSvg(item.icon, 'svg-ic svg-ic-sm') +
             `<span>${escapeHtml(item.name)}</span>` +
             `<span class="pill-count">${item.count}</span>` +
             `</button>`;
@@ -1116,9 +1303,9 @@
         if (!list.length) {
           els.stage.innerHTML =
             `<div class="state-box">` +
-            `<div class="state-icon">🔎</div>` +
+            `<div class="state-icon-wrap">${iconSvg('search', 'svg-ic svg-ic-lg')}</div>` +
             `<div style="font-weight:700;font-size:15px;color:var(--text);margin-bottom:6px;">没有匹配的插件</div>` +
-            `<div style="font-size:13px;margin-bottom:16px;">试试放宽关键词或切换其他分类，或者亲自提交一个新插件。</div>` +
+            `<div style="font-size:13px;margin-bottom:16px;">试试放宽搜索关键词或切换其他分类，或者提交一个新插件。</div>` +
             `<button type="button" class="btn btn-secondary btn-sm" id="reset-filters-btn">重置筛选条件</button>` +
             `</div>`;
           const resetBtn = document.getElementById('reset-filters-btn');
@@ -1141,11 +1328,12 @@
         els.stage.innerHTML = `<div class="grid">${list.map((p) => {
           const perms = Array.isArray(p.permissions) ? p.permissions : [];
           const permBadge = perms.length
-            ? `<span class="badge badge-perm">⚠ 需权限: ${escapeHtml(perms.join(', '))}</span>`
-            : `<span class="badge badge-safe">✓ 纯本地零权限</span>`;
-          const roleBadges = (p.roles || []).slice(0, 2).map((r) =>
-            `<span class="badge badge-role">${escapeHtml(ROLE_META[r] || r)}</span>`
-          ).join('');
+            ? `<span class="badge badge-perm">${iconSvg('alert', 'svg-ic svg-ic-sm')}需权限: ${escapeHtml(perms.join(', '))}</span>`
+            : `<span class="badge badge-safe">${iconSvg('shieldCheck', 'svg-ic svg-ic-sm')}纯本地零权限</span>`;
+          const roleBadges = (p.roles || []).slice(0, 2).map((r) => {
+            const rm = ROLE_META[r] || { label: r, icon: 'pkg' };
+            return `<span class="badge badge-role">${iconSvg(rm.icon, 'svg-ic svg-ic-sm')}${escapeHtml(rm.label)}</span>`;
+          }).join('');
           const triggers = (p.triggers || []).slice(0, 3).map((t) =>
             `<span class="trigger-chip">${escapeHtml(t)}</span>`
           ).join('');
@@ -1153,7 +1341,7 @@
             `<article class="card" data-plugin-id="${escapeHtml(p.id)}" tabindex="0" role="button">` +
             `<div class="card-head">` +
               `<div class="card-title-wrap">` +
-                `<div class="card-emoji">${escapeHtml(categoryEmoji(p.category))}</div>` +
+                `<div class="card-icon">${categoryIcon(p.category, 'svg-ic svg-ic-lg')}</div>` +
                 `<div style="min-width:0;">` +
                   `<div class="card-name">${escapeHtml(p.cn_name)}</div>` +
                   `<div class="card-id">${escapeHtml(p.id)}</div>` +
@@ -1171,10 +1359,10 @@
             `<div class="card-foot">` +
               `<div class="card-meta-left">` +
                 `<span class="card-author" title="${escapeHtml(p.author)}">@${escapeHtml(p.author)}</span>` +
-                `<span>⭐ ${escapeHtml(Number(p.rating || 5).toFixed(1))}</span>` +
-                `<span>↓ ${escapeHtml(String(p.downloads || 0))}</span>` +
+                `<span class="meta-item">${iconSvg('star', 'svg-ic svg-ic-sm')}${escapeHtml(Number(p.rating || 5).toFixed(1))}</span>` +
+                `<span class="meta-item">${iconSvg('download', 'svg-ic svg-ic-sm')}${escapeHtml(String(p.downloads || 0))}</span>` +
               `</div>` +
-              `<span style="color:var(--accent);font-weight:600;">详情与源码 →</span>` +
+              `<span class="card-cta">详情与源码 ${iconSvg('arrowRight', 'svg-ic svg-ic-sm')}</span>` +
             `</div>` +
             `</article>`
           );
@@ -1192,13 +1380,16 @@
         if (state.modalTab === 'overview') {
           const perms = Array.isArray(p.permissions) ? p.permissions : [];
           const securityBox = perms.length
-            ? `<div class="callout callout-warn"><strong>⚠ 权限声明：${escapeHtml(perms.map((x) => PERM_LABELS[x] || x).join('、'))}</strong><br>加载前会经过静态风险筛查，但启用第三方插件仍会在本机运行对应 Python 代码；请先切换到「审阅源码」确认无异常后再在控制面板启用。</div>`
-            : `<div class="callout callout-safe"><strong>✓ 纯本地零权限插件</strong><br>该插件不声明联网或本地文件写入权限，已通过加载前静态风险筛查。出于透明原则，你仍可随时切换到「审阅源码」查看完整实现。</div>`;
+            ? `<div class="callout callout-warn">${iconSvg('alert', 'svg-ic svg-ic-lg')}<div><strong>权限声明：${escapeHtml(perms.map((x) => PERM_LABELS[x] || x).join('、'))}</strong><br>加载前会经过静态风险筛查，但启用第三方插件仍会在本机执行对应 Python 代码；请先切换到「审阅源码」确认无异常后再在控制面板启用。</div></div>`
+            : `<div class="callout callout-safe">${iconSvg('shieldCheck', 'svg-ic svg-ic-lg')}<div><strong>纯本地零权限插件</strong><br>该插件不声明联网或本地文件写入权限，已通过加载前静态风险筛查。出于透明原则，你仍可随时切换到「审阅源码」查看完整实现。</div></div>`;
 
           const triggersHtml = (p.triggers || []).length
             ? (p.triggers || []).map((t) => `<span class="trigger-chip">${escapeHtml(t)}</span>`).join(' ')
             : '<span style="color:var(--text-muted)">通过对话工具调用</span>';
-          const rolesHtml = (p.roles || []).map((r) => `<span class="badge badge-role">${escapeHtml(ROLE_META[r] || r)}</span>`).join(' ');
+          const rolesHtml = (p.roles || []).map((r) => {
+            const rm = ROLE_META[r] || { label: r, icon: 'pkg' };
+            return `<span class="badge badge-role">${iconSvg(rm.icon, 'svg-ic svg-ic-sm')}${escapeHtml(rm.label)}</span>`;
+          }).join(' ');
           const featuresHtml = (p.features || []).length
             ? `<ul style="margin-left:18px;font-size:13px;color:var(--text-secondary);display:flex;flex-direction:column;gap:4px;">${(p.features || []).map((f) => `<li>${escapeHtml(f)}</li>`).join('')}</ul>`
             : '';
@@ -1211,22 +1402,21 @@
               `<div class="info-box"><div class="info-label">运行角色</div><div class="badges-row">${rolesHtml}</div></div>` +
               `<div class="info-box"><div class="info-label">适用平台 / 依赖</div><div class="info-val">平台：${escapeHtml((p.platforms || ['all']).join(', '))}${deps.length ? ` · Python 依赖：${escapeHtml(deps.join(', '))}` : ' · 无额外 Python 依赖'}</div></div>` +
               `<div class="info-box"><div class="info-label">触发示例 / 指令</div><div class="triggers-row">${triggersHtml}</div></div>` +
-              `<div class="info-box"><div class="info-label">使用说明</div><div class="info-val">${escapeHtml(p.usage || '启用后在对话中直接输入触发词或让白自动调用插件工具即可。')}</div></div>` +
+              `<div class="info-box"><div class="info-label">使用说明</div><div class="info-val">${escapeHtml(p.usage || '启用后在对话中直接输入触发词或由 White Salary 自动调用插件工具即可。')}</div></div>` +
             `</div>` +
             (featuresHtml ? `<div><div class="section-title">特性亮点</div>${featuresHtml}</div>` : '') +
             (p.changelog ? `<div><div class="section-title">更新日志</div><div class="info-box"><div class="info-val" style="white-space:pre-line;">${escapeHtml(p.changelog)}</div></div></div>` : '') +
             `<div class="install-steps">` +
               `<strong>如何在本地 White Salary 安装与启用？</strong>` +
               `<ol>` +
-                `<li>打开白的控制面板 → 切换到 <strong>「🧩 插件」</strong> 标签页 → 点击 <strong>「🔄 刷新市场」</strong>。</li>` +
-                `<li>找到 <strong>${escapeHtml(p.cn_name)}</strong>（<code>${escapeHtml(p.id)}</code>）并点击 <strong>「安装」</strong>（默认安装为待启用状态）。</li>` +
-                `<li>在页面上方 <strong>「已安装插件」</strong> 区域核对权限后点击 <strong>「启用」</strong>，立即生效无需重启。</li>` +
+                `<li>打开 White Salary 控制面板，切换到「插件」标签页并点击「刷新市场」。</li>` +
+                `<li>找到 <strong>${escapeHtml(p.cn_name)}</strong>（<code>${escapeHtml(p.id)}</code>）并点击「安装」（默认以未启用状态保存）。</li>` +
+                `<li>在页面上方「已安装插件」区域核对权限后点击「启用」，立即热加载生效。</li>` +
               `</ol>` +
             `</div>`;
           return;
         }
 
-        // Source tab
         const cached = state.sourceCache[p.id];
         if (!cached) {
           els.modalBody.innerHTML = `<div class="state-box" style="padding:36px 20px;">正在从 GitHub 拉取 <code>plugins/${escapeHtml(p.id)}/plugin.py</code> 源码...</div>`;
@@ -1237,7 +1427,7 @@
             state.sourceCache[p.id] = data.code;
           } catch (err) {
             if (state.activePlugin && state.activePlugin.id === p.id && state.modalTab === 'source') {
-              els.modalBody.innerHTML = `<div class="callout callout-warn">源码加载失败：${escapeHtml(err.message)}。你也可以直接点击左下角「GitHub 目录」查看。</div>`;
+              els.modalBody.innerHTML = `<div class="callout callout-warn">${iconSvg('alert', 'svg-ic')}<div>源码加载失败：${escapeHtml(err.message)}。你也可以直接点击左下角「GitHub 目录」查看。</div></div>`;
             }
             return;
           }
@@ -1248,7 +1438,7 @@
         els.modalBody.innerHTML =
           `<div class="code-toolbar">` +
             `<span style="font-size:12.5px;color:var(--text-muted);font-family:var(--font-mono);">plugins/${escapeHtml(p.id)}/plugin.py · ${lineCount} 行</span>` +
-            `<button type="button" class="btn btn-secondary btn-sm" id="copy-source-btn">复制源码</button>` +
+            `<button type="button" class="btn btn-secondary btn-sm" id="copy-source-btn">${iconSvg('copy', 'svg-ic svg-ic-sm')}复制源码</button>` +
           `</div>` +
           `<pre class="code-view"><code>${escapeHtml(code)}</code></pre>`;
         const copySrcBtn = document.getElementById('copy-source-btn');
@@ -1264,7 +1454,7 @@
         if (!plugin) return;
         state.activePlugin = plugin;
         state.modalTab = 'overview';
-        els.modalEmoji.textContent = categoryEmoji(plugin.category);
+        els.modalIcon.innerHTML = categoryIcon(plugin.category, 'svg-ic svg-ic-lg');
         els.modalTitle.textContent = plugin.cn_name;
         els.modalSubtitle.textContent = `${plugin.id} · v${plugin.version} · 作者 @${plugin.author} · ${plugin.category}`;
         els.modalRawLink.href = `${plugin.download_url}/plugin.py`;
@@ -1282,7 +1472,7 @@
 
       async function loadPlugins(forceToast) {
         els.refreshBtn.disabled = true;
-        els.refreshBtn.textContent = '刷新中...';
+        els.refreshBtn.querySelector('span').textContent = '刷新中...';
         try {
           const resp = await fetch('/api/plugins', { cache: 'no-store' });
           const data = await resp.json();
@@ -1297,7 +1487,7 @@
           els.resultMeta.textContent = '加载失败';
           els.stage.innerHTML =
             `<div class="state-box">` +
-            `<div class="state-icon">⚠️</div>` +
+            `<div class="state-icon-wrap">${iconSvg('alert', 'svg-ic svg-ic-lg')}</div>` +
             `<div style="font-weight:700;font-size:15px;color:var(--text);margin-bottom:6px;">暂时无法加载插件列表</div>` +
             `<div style="font-size:13px;margin-bottom:16px;">${escapeHtml(err.message)}</div>` +
             `<button type="button" class="btn btn-primary btn-sm" id="retry-load-btn">重试加载</button>` +
@@ -1306,11 +1496,10 @@
           if (retryBtn) retryBtn.addEventListener('click', () => loadPlugins(true));
         } finally {
           els.refreshBtn.disabled = false;
-          els.refreshBtn.textContent = '↻ 刷新列表';
+          els.refreshBtn.querySelector('span').textContent = '刷新列表';
         }
       }
 
-      // Event delegation
       els.catPills.addEventListener('click', (e) => {
         const btn = e.target.closest('[data-cat]');
         if (!btn) return;
@@ -1333,22 +1522,10 @@
         }
       });
 
-      els.search.addEventListener('input', () => {
-        state.search = els.search.value;
-        renderGrid();
-      });
-      els.role.addEventListener('change', () => {
-        state.role = els.role.value;
-        renderGrid();
-      });
-      els.perm.addEventListener('change', () => {
-        state.perm = els.perm.value;
-        renderGrid();
-      });
-      els.sort.addEventListener('change', () => {
-        state.sort = els.sort.value;
-        renderGrid();
-      });
+      els.search.addEventListener('input', () => { state.search = els.search.value; renderGrid(); });
+      els.role.addEventListener('change', () => { state.role = els.role.value; renderGrid(); });
+      els.perm.addEventListener('change', () => { state.perm = els.perm.value; renderGrid(); });
+      els.sort.addEventListener('change', () => { state.sort = els.sort.value; renderGrid(); });
       els.refreshBtn.addEventListener('click', () => loadPlugins(true));
 
       document.querySelectorAll('[data-modal-tab]').forEach((btn) => {
@@ -1360,9 +1537,7 @@
 
       els.modalClose.addEventListener('click', closeModal);
       els.modalDone.addEventListener('click', closeModal);
-      els.modal.addEventListener('click', (e) => {
-        if (e.target === els.modal) closeModal();
-      });
+      els.modal.addEventListener('click', (e) => { if (e.target === els.modal) closeModal(); });
       els.modalCopyId.addEventListener('click', () => {
         if (!state.activePlugin) return;
         navigator.clipboard.writeText(state.activePlugin.id).then(() => {
