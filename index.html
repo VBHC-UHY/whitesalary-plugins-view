@@ -1213,19 +1213,21 @@
         return iconSvg(key, cls);
       }
 
-      // Theme toggle (default light lavender-pink matching original identity)
-      function applyTheme(theme) {
+      // Theme toggle (always default to bright lavender-pink light mode; only persist explicit user toggle)
+      function applyTheme(theme, persist) {
         document.documentElement.setAttribute('data-theme', theme);
         els.themeBtn.innerHTML = iconSvg(theme === 'dark' ? 'sun' : 'moon', 'svg-ic');
-        try { localStorage.setItem('ws_market_theme', theme); } catch (_) {}
+        if (persist) {
+          try { localStorage.setItem('ws_market_theme_v2', theme); } catch (_) {}
+        }
       }
       const savedTheme = (() => {
-        try { return localStorage.getItem('ws_market_theme'); } catch (_) { return null; }
+        try { return localStorage.getItem('ws_market_theme_v2'); } catch (_) { return null; }
       })();
-      applyTheme(savedTheme || 'light');
+      applyTheme(savedTheme === 'dark' ? 'dark' : 'light', false);
       els.themeBtn.addEventListener('click', () => {
         const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-        applyTheme(next);
+        applyTheme(next, true);
       });
 
       function renderStats() {
